@@ -1,0 +1,2175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FORGE — Iron & Gold</title>
+<meta name="theme-color" content="#0a0805">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Barlow+Condensed:wght@400;600;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   FORGE — JAMES BOND LUXURY THEME
+   Bois sombre · Cuir patiné · Or mat · Prestige
+═══════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Barlow+Condensed:wght@400;600;700;900&display=swap');
+
+:root{
+  /* Palette bois & cuir — tons chauds très profonds */
+  --bg:        #0e0a06;   /* acajou nuit */
+  --bg2:       #130d07;   /* cuir sombre */
+  --bg3:       #1a1109;   /* bois brûlé */
+  --card:      #1e1409;   /* cuir tanné */
+  --card2:     #231808;   /* acajou poli */
+  --border:    #3a2a16;   /* hairline cuivre */
+  --border2:   #4a3520;   /* joint bois */
+
+  /* Or & métaux précieux */
+  --gold:      #b8863c;   /* or patiné — mat noble */
+  --gold2:     #d4a355;   /* or chaud — lumière bougies */
+  --gold3:     #eed07a;   /* or clair — reflet */
+  --gold4:     #f5e4b0;   /* crème dorée */
+  --copper:    #8b5e2a;   /* cuivre ancien */
+  --bronze:    #a0722a;   /* bronze médaille */
+
+  /* Textes */
+  --text:      #f0e2c8;   /* parchemin crème */
+  --text2:     #ddd0b0;   /* ivoire */
+  --sub:       #8a7050;   /* tabac clair */
+  --muted:     #5a4530;   /* tabac sombre */
+  --cream:     #ede0c8;   /* crème luxe */
+
+  /* Statuts */
+  --red:       #8b2020;
+  --green:     #1a5c38;
+  --green2:    #22704a;
+  --blue:      #1a3a6e;
+
+  /* Effets */
+  --radius:    12px;
+  --radius-lg: 18px;
+  --shadow:    0 12px 40px rgba(0,0,0,.75), 0 2px 8px rgba(0,0,0,.5);
+  --shadow-glow: 0 0 30px rgba(184,134,60,.15), 0 0 60px rgba(184,134,60,.06);
+  --inset:     inset 0 1px 0 rgba(244,228,176,.08), inset 0 -1px 0 rgba(0,0,0,.3);
+  --leather:   repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(0,0,0,.03) 2px, rgba(0,0,0,.03) 4px);
+  --wood:      linear-gradient(180deg, rgba(255,255,255,.02) 0%, transparent 50%, rgba(0,0,0,.05) 100%);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{
+  height:100%;
+  background:var(--bg);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(184,134,60,.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(139,94,42,.06) 0%, transparent 60%);
+  color:var(--text);
+  font-family:'Cormorant Garamond', Georgia, serif;
+  overflow:hidden;
+}
+
+/* ═══ SCAN OVERLAY ═══ */
+#scanOverlay{
+  position:fixed;inset:0;
+  background:radial-gradient(ellipse at center, #0d0a05 0%, #000 100%);
+  z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+}
+.scan-body-wrap{position:relative;width:160px;height:340px;margin:0 auto;}
+.scan-line{
+  position:absolute;left:-10px;right:-10px;height:2px;
+  background:linear-gradient(90deg, transparent, rgba(184,134,60,.3), var(--gold2), var(--gold3), var(--gold2), rgba(184,134,60,.3), transparent);
+  box-shadow:0 0 12px var(--gold2), 0 0 30px rgba(184,134,60,.4);
+  animation:scanDown 2s ease-in-out forwards;top:0;z-index:10;
+}
+@keyframes scanDown{0%{top:0;opacity:1;}85%{opacity:1;}100%{top:100%;opacity:0;}}
+.scan-title{
+  font-family:'Playfair Display',serif;font-size:26px;color:var(--gold3);
+  letter-spacing:.25em;text-align:center;margin-bottom:6px;
+  text-shadow:0 0 40px rgba(212,163,85,.5);
+}
+.scan-sub{font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--sub);letter-spacing:.25em;text-transform:uppercase;text-align:center;margin-bottom:28px;}
+.scan-metrics{display:flex;gap:28px;margin-top:22px;}
+.scan-metric{text-align:center;animation:fadeUp .6s ease forwards;opacity:0;}
+.scan-metric:nth-child(1){animation-delay:.9s;}
+.scan-metric:nth-child(2){animation-delay:1.2s;}
+.scan-metric:nth-child(3){animation-delay:1.5s;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.scan-metric .val{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold2);text-shadow:0 0 20px rgba(212,163,85,.4);}
+.scan-metric .lbl{font-family:'Barlow Condensed',sans-serif;font-size:9px;color:var(--sub);text-transform:uppercase;letter-spacing:.12em;margin-top:2px;}
+.scan-bar-outer{width:180px;height:1px;background:var(--border);margin:22px auto 0;overflow:visible;}
+.scan-bar-inner{height:1px;width:0;background:linear-gradient(90deg,transparent,var(--gold2),var(--gold3));box-shadow:0 0 8px var(--gold2);animation:scanProgress 2s ease forwards;}
+@keyframes scanProgress{to{width:100%;}}
+.body-silhouette{fill:rgba(30,20,9,.9);stroke:rgba(184,134,60,.5);stroke-width:1.5;filter:drop-shadow(0 0 6px rgba(184,134,60,.3));}
+
+/* ═══ APP STRUCTURE ═══ */
+.app{display:flex;flex-direction:column;height:100%;max-width:520px;margin:0 auto;position:relative;}
+
+/* ═══ TOP NAV ═══ */
+.nav{
+  display:flex;overflow-x:auto;gap:3px;
+  padding:10px 12px 8px;
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  scrollbar-width:none;flex-shrink:0;
+  box-shadow:0 2px 20px rgba(0,0,0,.4);
+}
+.nav::-webkit-scrollbar{display:none;}
+.navbtn{
+  flex:0 0 auto;padding:6px 14px;
+  border-radius:3px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--sub);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:all .25s;
+}
+.navbtn.active{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 50%,var(--bronze) 100%);
+  color:#0e0a06;border-color:var(--gold3);
+  box-shadow:0 2px 12px rgba(184,134,60,.35), var(--inset);
+  text-shadow:0 1px 0 rgba(255,255,255,.15);
+}
+.navbtn:not(.active):hover{border-color:var(--gold);color:var(--gold2);}
+
+/* ═══ SCROLL ═══ */
+.scroll{flex:1;overflow-y:auto;padding:0 12px 90px;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+.scroll::-webkit-scrollbar{width:3px;}
+.scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+.view{display:none;}
+.view.active{display:block;}
+
+/* ═══ HEADER ═══ */
+.hdr{padding:16px 4px 10px;flex-shrink:0;}
+.hdr h1{
+  font-family:'Playfair Display',serif;
+  font-size:26px;font-weight:900;
+  color:var(--gold2);line-height:1.1;
+  letter-spacing:.02em;
+  text-shadow:0 0 30px rgba(212,163,85,.25), 0 1px 0 rgba(0,0,0,.5);
+}
+.hdr p{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--sub);margin-top:4px;letter-spacing:.08em;text-transform:uppercase;}
+
+/* ═══ CARDS — CUIR PATINÉ ═══ */
+.card{
+  background:var(--card);
+  background-image:var(--leather),var(--wood);
+  border-radius:var(--radius);
+  padding:14px 16px;margin-bottom:10px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(212,163,85,.05) 0%,transparent 60%);
+  pointer-events:none;
+}
+.card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(212,163,85,.2),transparent);
+}
+.card-3d{
+  transform-style:preserve-3d;transition:transform .4s cubic-bezier(.23,1,.32,1),box-shadow .4s;
+  cursor:default;
+}
+.card-3d:active{transform:perspective(600px) scale(.98);box-shadow:0 4px 16px rgba(0,0,0,.6);}
+
+/* ═══ TAGS ═══ */
+.tag{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;text-transform:uppercase;letter-spacing:.1em;
+  padding:2px 8px;border-radius:2px;margin-right:4px;font-weight:700;
+}
+.tag-force{background:rgba(139,32,32,.35);color:#e8a0a0;border:1px solid rgba(139,32,32,.5);}
+.tag-vol{background:rgba(26,58,110,.35);color:#93b8e8;border:1px solid rgba(26,58,110,.5);}
+.tag-core{background:rgba(4,78,60,.35);color:#7ecfb8;border:1px solid rgba(4,78,60,.5);}
+.tag-hiit{background:rgba(120,48,10,.35);color:#e8b080;border:1px solid rgba(120,48,10,.5);}
+.tag-pecs{background:rgba(100,55,10,.35);color:#e0b870;border:1px solid rgba(100,55,10,.5);}
+.tag-dos{background:rgba(30,40,55,.5);color:#b0c0d8;border:1px solid rgba(30,40,55,.8);}
+.tag-bras{background:rgba(70,28,130,.35);color:#b8a0e0;border:1px solid rgba(70,28,130,.5);}
+.tag-jambes{background:rgba(20,70,45,.35);color:#80d0a8;border:1px solid rgba(20,70,45,.5);}
+.tag-epaules{background:rgba(28,52,120,.35);color:#90b0e8;border:1px solid rgba(28,52,120,.5);}
+
+/* ═══ DAY TABS ═══ */
+.daytabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0 8px;scrollbar-width:none;}
+.daytabs::-webkit-scrollbar{display:none;}
+.daybtn{
+  flex:0 0 auto;padding:8px 16px;
+  border-radius:3px;
+  border:1px solid var(--border);
+  background:var(--bg3);
+  background-image:var(--wood);
+  color:var(--sub);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;
+  cursor:pointer;transition:all .3s;text-align:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.3);
+}
+.daybtn.active{
+  background:linear-gradient(180deg,var(--gold2) 0%,var(--gold) 100%);
+  color:#0e0a06;border-color:var(--gold3);
+  box-shadow:0 4px 16px rgba(184,134,60,.4), var(--inset);
+}
+.daybtn .day-icon{font-size:14px;display:block;margin-bottom:1px;}
+.daybtn:not(.active):hover{border-color:var(--copper);color:var(--gold);}
+
+/* ═══ EXO CARDS ═══ */
+.exo-card{
+  background:var(--bg3);
+  background-image:var(--leather);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:12px 14px;margin-bottom:8px;
+  transition:all .3s;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);
+  position:relative;overflow:hidden;
+}
+.exo-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(212,163,85,.15),transparent);
+}
+.exo-card.done-card{
+  opacity:.5;
+  border-color:rgba(34,112,74,.4);
+  background:rgba(22,64,38,.12);
+}
+.exo-head{display:flex;align-items:flex-start;gap:10px;}
+.exo-check{
+  width:26px;height:26px;border-radius:4px;
+  border:1px solid var(--border2);
+  background:var(--bg2);
+  cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:2px;transition:all .3s;font-size:13px;
+}
+.exo-check.done{
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  border-color:var(--green2);
+  box-shadow:0 0 10px rgba(34,112,74,.3);
+}
+.exo-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;font-weight:600;
+  color:var(--text2);margin-bottom:4px;
+  letter-spacing:.01em;
+}
+.exo-name.striked{text-decoration:line-through;color:var(--muted);}
+.exo-meta{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--sub);letter-spacing:.04em;}
+.exo-weight-badge{
+  display:inline-block;
+  background:rgba(184,134,60,.1);
+  border:1px solid rgba(184,134,60,.25);
+  border-radius:2px;padding:2px 8px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;color:var(--gold2);font-weight:700;
+  margin-top:5px;letter-spacing:.05em;
+}
+.e1rm{font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--copper);margin-top:3px;letter-spacing:.04em;}
+.log-btn{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;color:var(--gold);
+  cursor:pointer;margin-top:6px;
+  display:inline-flex;align-items:center;gap:4px;
+  letter-spacing:.08em;text-transform:uppercase;
+  border-bottom:1px solid rgba(184,134,60,.3);
+  padding-bottom:1px;transition:color .2s;
+}
+.log-btn:hover{color:var(--gold2);}
+
+/* ═══ LOG PANEL ═══ */
+.log-panel{
+  background:var(--bg2);border-radius:8px;padding:12px;
+  margin-top:10px;display:none;
+  border:1px solid var(--border);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.3);
+}
+.log-panel.open{display:block;animation:slideDown .2s ease;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+.log-inp{
+  flex:1;background:var(--bg3);
+  border:1px solid var(--border2);
+  color:var(--text);border-radius:4px;
+  padding:9px 10px;font-size:16px;text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  transition:border-color .2s;
+}
+.log-inp:focus{outline:none;border-color:var(--gold);}
+.log-lbl{font-family:'Barlow Condensed',sans-serif;font-size:9px;color:var(--sub);text-align:center;margin-bottom:3px;letter-spacing:.1em;text-transform:uppercase;}
+.rpe-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;}
+.rpe-btn{
+  width:34px;height:34px;border-radius:4px;
+  border:1px solid var(--border);
+  background:var(--bg3);color:var(--sub);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;cursor:pointer;font-weight:700;
+  transition:all .2s;
+}
+.rpe-btn.sel{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#0e0a06;border-color:var(--gold3);
+  transform:scale(1.08);
+  box-shadow:0 2px 8px rgba(184,134,60,.4);
+}
+.save-set-btn{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 50%,var(--bronze) 100%);
+  color:#0e0a06;border:none;border-radius:4px;
+  padding:10px 16px;font-size:12px;font-weight:700;
+  cursor:pointer;width:100%;
+  font-family:'Barlow Condensed',sans-serif;
+  letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:0 4px 14px rgba(184,134,60,.35), var(--inset);
+  transition:all .2s;
+}
+.save-set-btn:active{transform:scale(.98);box-shadow:0 2px 6px rgba(184,134,60,.2);}
+.sets-done{font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--muted);margin-top:5px;letter-spacing:.04em;}
+
+/* ═══ REST OVERLAY ═══ */
+.rest-overlay{
+  position:fixed;inset:0;
+  background:radial-gradient(ellipse at center,#0e0a06 0%,#000 100%);
+  z-index:200;display:none;
+  flex-direction:column;align-items:center;justify-content:center;gap:16px;
+}
+.rest-overlay.show{display:flex;}
+.rest-ring{width:210px;height:210px;position:relative;}
+.rest-ring svg{width:100%;height:100%;transform:rotate(-90deg);}
+.rest-ring circle{fill:none;stroke-width:6;}
+.rest-track{stroke:#2a1e0e;}
+.rest-prog{stroke:url(#goldGrad);stroke-linecap:butt;transition:stroke-dashoffset .1s linear;}
+.rest-num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:58px;
+  color:var(--gold2);text-shadow:0 0 30px rgba(212,163,85,.4);
+}
+.rest-lbl{
+  font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--sub);
+  letter-spacing:.2em;text-transform:uppercase;
+}
+.rest-btns{display:flex;gap:10px;}
+.rest-btn{
+  padding:10px 22px;border-radius:3px;
+  border:1px solid var(--border);background:var(--bg3);
+  color:var(--text2);font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;font-weight:700;letter-spacing:.08em;
+  cursor:pointer;transition:all .2s;
+}
+.rest-btn:hover{border-color:var(--gold);color:var(--gold2);}
+.rest-btn.primary{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#0e0a06;border-color:var(--gold3);
+  box-shadow:0 4px 14px rgba(184,134,60,.3);
+}
+
+/* ═══ HIIT OVERLAY ═══ */
+.hiit-overlay{
+  position:fixed;inset:0;
+  background:radial-gradient(ellipse at center,#100804 0%,#000 100%);
+  z-index:210;display:none;
+  flex-direction:column;align-items:center;justify-content:center;gap:12px;
+}
+.hiit-overlay.show{display:flex;}
+.hiit-phase-lbl{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:20px;letter-spacing:.25em;text-transform:uppercase;
+}
+.hiit-phase-lbl.work{color:var(--gold2);text-shadow:0 0 20px rgba(212,163,85,.5);}
+.hiit-phase-lbl.rest{color:var(--sub);}
+.hiit-big{
+  font-family:'Playfair Display',serif;font-size:100px;
+  color:var(--gold2);text-shadow:0 0 40px rgba(184,134,60,.5);
+  line-height:1;
+}
+.hiit-round{font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--sub);letter-spacing:.12em;}
+.hiit-prog-bar{width:260px;height:2px;background:var(--border);overflow:hidden;margin-top:4px;}
+.hiit-prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s;}
+.hiit-stop{
+  margin-top:20px;padding:10px 30px;border-radius:3px;
+  background:transparent;border:1px solid var(--border);
+  color:var(--sub);font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;letter-spacing:.1em;cursor:pointer;
+  transition:all .2s;
+}
+.hiit-stop:hover{border-color:var(--red);color:#e88;}
+
+/* ═══ CÉLÉBRATION ═══ */
+.celebration{
+  position:fixed;inset:0;
+  background:radial-gradient(ellipse at center,#120d05 0%,rgba(0,0,0,.98) 100%);
+  z-index:400;display:none;
+  flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  text-align:center;padding:32px;
+}
+.celebration.show{display:flex;}
+.celeb-title{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:900;
+  color:var(--gold2);
+  text-shadow:0 0 40px rgba(212,163,85,.5);
+  animation:celebPulse 1.5s ease-in-out infinite;
+  letter-spacing:.04em;
+}
+@keyframes celebPulse{0%,100%{opacity:.9;transform:scale(1);}50%{opacity:1;transform:scale(1.02);}}
+.celeb-msg{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;color:var(--cream);
+  line-height:1.7;max-width:300px;font-style:italic;
+  letter-spacing:.02em;
+}
+.celeb-stats{display:flex;gap:28px;margin-top:4px;}
+.celeb-stat .v{font-family:'Playfair Display',serif;font-size:26px;color:var(--gold2);}
+.celeb-stat .l{font-family:'Barlow Condensed',sans-serif;font-size:9px;color:var(--sub);text-transform:uppercase;letter-spacing:.12em;margin-top:2px;}
+/* Hairline dorée */
+.celeb-divider{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.celeb-close{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 50%,var(--bronze) 100%);
+  color:#0e0a06;border:none;border-radius:3px;
+  padding:14px 36px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:15px;font-weight:900;letter-spacing:.15em;
+  text-transform:uppercase;cursor:pointer;
+  box-shadow:0 6px 20px rgba(184,134,60,.4), var(--inset);
+  transition:all .2s;
+}
+.celeb-close:active{transform:scale(.97);}
+
+/* ═══ STATS ═══ */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.stat-box{
+  background:var(--card);
+  background-image:var(--leather);
+  border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px;text-align:center;
+  position:relative;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.stat-box::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(212,163,85,.2),transparent);
+}
+.stat-val{font-family:'Playfair Display',serif;font-size:30px;color:var(--gold2);line-height:1.1;}
+.stat-lbl{font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--sub);margin-top:4px;text-transform:uppercase;letter-spacing:.1em;}
+.streak-box{
+  background:linear-gradient(135deg,rgba(184,134,60,.1) 0%,rgba(139,94,42,.06) 100%);
+  border:1px solid rgba(184,134,60,.25);
+  border-radius:var(--radius);padding:18px;margin-bottom:10px;text-align:center;
+  position:relative;overflow:hidden;
+  box-shadow:var(--shadow-glow);
+}
+.streak-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.streak-num{font-family:'Playfair Display',serif;font-size:56px;color:var(--gold2);text-shadow:0 0 30px rgba(212,163,85,.35);}
+
+/* ═══ CHART ═══ */
+.chart-wrap{
+  background:var(--bg3);background-image:var(--leather);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px;margin-bottom:10px;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);
+}
+.chart-title{
+  font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;
+  color:var(--sub);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;
+}
+
+/* ═══ NUTRI ═══ */
+.macro-bar{background:var(--bg2);border-radius:2px;height:4px;overflow:hidden;margin-top:5px;}
+.macro-bar .fill{height:100%;border-radius:2px;transition:width .9s ease;}
+.fill-p{background:linear-gradient(90deg,#7a3030,#c06060);}
+.fill-c{background:linear-gradient(90deg,#1a3a6e,#4a7aae);}
+.fill-l{background:linear-gradient(90deg,var(--copper),var(--gold2));}
+.water-glass{
+  width:40px;height:40px;border-radius:4px;
+  border:1px solid var(--border);background:var(--bg3);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:18px;transition:all .3s;
+}
+.water-glass.full{
+  background:rgba(30,58,110,.3);border-color:rgba(74,122,174,.5);
+  box-shadow:0 0 12px rgba(30,58,110,.2);
+}
+.photo-btn-sm{
+  background:rgba(184,134,60,.1);
+  border:1px solid rgba(184,134,60,.25);
+  color:var(--gold2);border-radius:3px;
+  padding:5px 12px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:.08em;
+  cursor:pointer;transition:all .2s;
+}
+.photo-btn-sm:hover{background:rgba(184,134,60,.2);}
+
+/* ═══ BODY MAP ═══ */
+.muscle-legend{display:flex;gap:14px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+.leg-item{display:flex;align-items:center;gap:5px;font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--sub);letter-spacing:.06em;}
+.leg-dot{width:8px;height:8px;border-radius:50%;}
+
+/* ═══ COACH ═══ */
+.coach-chat{display:flex;flex-direction:column;gap:12px;padding-bottom:10px;}
+.msg{max-width:88%;border-radius:var(--radius);padding:12px 15px;font-size:13px;line-height:1.6;}
+.msg.user{
+  align-self:flex-end;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);
+  color:#0e0a06;font-weight:600;
+  font-family:'Barlow Condensed',sans-serif;letter-spacing:.03em;font-size:14px;
+  box-shadow:0 4px 14px rgba(184,134,60,.3);
+}
+.msg.ai{
+  align-self:flex-start;
+  background:var(--card);
+  background-image:var(--leather);
+  border:1px solid var(--border);
+  color:var(--text);
+  font-family:'Cormorant Garamond',serif;font-size:15px;
+  box-shadow:var(--shadow);
+}
+.ai-lbl{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;color:var(--gold);
+  font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px;
+}
+.coach-inp-row{
+  position:fixed;bottom:64px;left:50%;transform:translateX(-50%);
+  width:100%;max-width:520px;
+  padding:10px 14px;
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  display:none;gap:8px;align-items:flex-end;
+  box-shadow:0 -4px 20px rgba(0,0,0,.4);
+}
+.coach-inp-row.show{display:flex;}
+.coach-ta{
+  flex:1;background:var(--bg3);
+  border:1px solid var(--border2);
+  color:var(--text);border-radius:4px;
+  padding:10px 12px;font-size:14px;resize:none;max-height:100px;
+  font-family:'Cormorant Garamond',serif;
+  transition:border-color .2s;
+}
+.coach-ta:focus{outline:none;border-color:var(--gold);}
+.coach-send{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#0e0a06;border:none;border-radius:4px;
+  padding:10px 18px;font-size:18px;cursor:pointer;
+  flex-shrink:0;font-weight:700;
+  box-shadow:0 4px 12px rgba(184,134,60,.3);
+  transition:all .2s;
+}
+
+/* ═══ GUIDE ═══ */
+.guide-ch{
+  background:var(--card);background-image:var(--leather);
+  border:1px solid var(--border);border-radius:var(--radius);
+  margin-bottom:8px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.3);
+}
+.guide-h{
+  padding:14px 16px;display:flex;
+  justify-content:space-between;align-items:center;cursor:pointer;
+  transition:background .2s;
+}
+.guide-h:hover{background:rgba(184,134,60,.04);}
+.guide-h-t{
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;font-weight:600;color:var(--cream);letter-spacing:.01em;
+}
+.guide-icon{color:var(--gold);font-size:20px;transition:transform .3s;font-family:'Barlow Condensed',sans-serif;}
+.guide-ch.open .guide-icon{transform:rotate(45deg);}
+.guide-body{
+  display:none;padding:0 16px 16px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:14px;color:var(--sub);line-height:1.8;
+  border-top:1px solid var(--border);
+}
+.guide-ch.open .guide-body{display:block;}
+.guide-body strong{color:var(--cream);}
+.guide-body h4{
+  font-family:'Barlow Condensed',sans-serif;
+  color:var(--gold2);margin:12px 0 4px;font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;
+}
+.guide-body ul{padding-left:18px;margin-top:4px;}
+.guide-body li{margin-bottom:4px;}
+.ex-box{
+  background:var(--bg2);
+  border-left:2px solid var(--gold);
+  border-radius:0 4px 4px 0;padding:10px 12px;margin-top:10px;
+  font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;
+  color:var(--cream);
+}
+
+/* ═══ MATOS ═══ */
+.matos-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 0;border-bottom:1px solid var(--border);font-size:14px;
+  font-family:'Cormorant Garamond',serif;
+}
+.matos-row:last-child{border-bottom:none;}
+.plate-inp{
+  width:100%;background:var(--bg2);
+  border:1px solid var(--border2);color:var(--text);
+  border-radius:4px;padding:12px;font-size:20px;text-align:center;
+  font-family:'Playfair Display',serif;
+  transition:border-color .2s;
+}
+.plate-inp:focus{outline:none;border-color:var(--gold);}
+.plate-res{
+  font-family:'Cormorant Garamond',serif;
+  font-size:14px;color:var(--sub);line-height:1.9;margin-top:8px;
+}
+.plate-res strong{color:var(--gold2);}
+
+/* ═══ HISTORIQUE ═══ */
+.hist-entry{
+  background:var(--card);background-image:var(--leather);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px 16px;margin-bottom:8px;
+  position:relative;overflow:hidden;
+  box-shadow:0 4px 14px rgba(0,0,0,.35);
+}
+.hist-entry::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--gold3),var(--gold),var(--copper));
+}
+.hist-date{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;color:var(--sub);letter-spacing:.12em;text-transform:uppercase;
+}
+.hist-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;font-weight:600;color:var(--cream);margin-top:3px;
+}
+.hist-stats{display:flex;gap:16px;margin-top:7px;}
+.hist-s{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--muted);letter-spacing:.04em;}
+.hist-s span{color:var(--gold2);font-weight:700;}
+
+/* ═══ BOTTOM NAV ═══ */
+.bot-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:520px;
+  background:var(--bg2);
+  background-image:var(--leather);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;
+  padding:8px 4px env(safe-area-inset-bottom);
+  z-index:50;
+  box-shadow:0 -4px 20px rgba(0,0,0,.5);
+}
+.bot-nav::before{
+  content:'';position:absolute;top:0;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(212,163,85,.3),transparent);
+}
+.bn{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  color:var(--muted);
+  font-family:'Barlow Condensed',sans-serif;font-size:9px;
+  letter-spacing:.07em;text-transform:uppercase;
+  cursor:pointer;padding:5px 10px;border-radius:4px;
+  transition:all .25s;border:none;background:transparent;
+}
+.bn .ic{font-size:18px;transition:transform .25s;}
+.bn.active{color:var(--gold2);}
+.bn.active .ic{transform:scale(1.1);}
+.bn:hover:not(.active){color:var(--gold);}
+
+/* ═══ PHOTO OVERLAY ═══ */
+.photo-overlay{
+  position:fixed;inset:0;
+  background:rgba(10,8,5,.97);
+  z-index:300;display:none;
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;padding:24px;
+}
+.photo-overlay.show{display:flex;}
+.photo-preview{
+  width:100%;max-width:300px;border-radius:var(--radius);
+  border:1px solid var(--gold);max-height:200px;object-fit:cover;
+  box-shadow:0 0 30px rgba(184,134,60,.2);
+}
+.photo-result{
+  background:var(--card);background-image:var(--leather);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;width:100%;max-width:340px;
+  box-shadow:var(--shadow);
+}
+.macro-line{
+  display:flex;justify-content:space-between;
+  font-family:'Cormorant Garamond',serif;
+  font-size:14px;padding:5px 0;border-bottom:1px solid var(--border);
+}
+.macro-line:last-child{border-bottom:none;}
+.macro-val{color:var(--gold2);font-weight:600;}
+.photo-btns{display:flex;gap:10px;width:100%;max-width:340px;}
+.photo-btn-a{
+  flex:1;padding:11px;border-radius:4px;
+  border:1px solid var(--border);background:var(--bg3);
+  color:var(--sub);
+  font-family:'Barlow Condensed',sans-serif;font-size:13px;
+  font-weight:700;letter-spacing:.08em;
+  cursor:pointer;text-align:center;transition:all .2s;
+}
+.photo-btn-a:hover{border-color:var(--gold);color:var(--gold2);}
+.photo-btn-a.ok{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#0e0a06;font-weight:700;border-color:var(--gold3);
+  box-shadow:0 4px 12px rgba(184,134,60,.3);
+}
+
+/* ═══ WEEK ANALYSIS ═══ */
+.week-analysis{
+  background:linear-gradient(135deg,rgba(184,134,60,.08) 0%,rgba(139,94,42,.04) 100%);
+  border:1px solid rgba(184,134,60,.2);
+  border-radius:var(--radius);padding:16px;margin-bottom:10px;
+  position:relative;overflow:hidden;
+}
+.week-analysis::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.week-analysis h3{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:12px;color:var(--gold2);margin-bottom:8px;
+  letter-spacing:.12em;text-transform:uppercase;
+}
+
+/* ═══ UTILITIES ═══ */
+.toast{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#0e0a06;padding:10px 24px;border-radius:3px;
+  font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  z-index:600;opacity:0;transition:opacity .3s;pointer-events:none;
+  box-shadow:0 4px 20px rgba(184,134,60,.4);
+}
+.toast.show{opacity:1;}
+.sep{
+  height:1px;margin:12px 0;
+  background:linear-gradient(90deg,transparent,var(--border),transparent);
+}
+.sec-title{
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;
+  color:var(--sub);letter-spacing:.16em;text-transform:uppercase;
+  margin:16px 0 10px;
+  display:flex;align-items:center;gap:8px;
+}
+.sec-title::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,var(--border),transparent);
+}
+.prog-bar{background:var(--bg2);border-radius:2px;height:4px;margin-top:6px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:2px;transition:width .7s ease;}
+.empty{
+  text-align:center;color:var(--muted);
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;padding:32px 0;font-style:italic;
+}
+textarea:focus,input:focus{outline:none !important;}
+</style>
+</head>
+<body>
+
+<!-- SCAN OVERLAY -->
+<div id="scanOverlay">
+  <div class="scan-title">⚡ FORGE SCAN</div>
+  <div class="scan-sub">Analyse corporelle en cours...</div>
+  <div class="scan-body-wrap">
+    <svg viewBox="0 0 160 340" width="160" height="340">
+      <!-- Body silhouette simplified -->
+      <ellipse cx="80" cy="35" rx="24" ry="28" class="body-silhouette"/>
+      <rect x="56" y="60" width="48" height="120" rx="8" class="body-silhouette"/>
+      <rect x="30" y="65" width="24" height="90" rx="10" class="body-silhouette"/>
+      <rect x="106" y="65" width="24" height="90" rx="10" class="body-silhouette"/>
+      <rect x="52" y="178" width="28" height="130" rx="10" class="body-silhouette"/>
+      <rect x="82" y="178" width="28" height="130" rx="10" class="body-silhouette"/>
+      <!-- Muscle groups with glow -->
+      <rect id="scan-pecs" x="58" y="68" width="44" height="35" rx="6" fill="rgba(255,100,0,0)" style="transition:fill 1s;"/>
+      <rect id="scan-dos" x="58" y="105" width="44" height="40" rx="6" fill="rgba(255,150,0,0)" style="transition:fill 1s 0.3s;"/>
+      <rect id="scan-jambes" x="52" y="178" width="58" height="130" rx="10" fill="rgba(255,200,0,0)" style="transition:fill 1s 0.6s;"/>
+      <rect id="scan-bras-l" x="30" y="65" width="24" height="90" rx="10" fill="rgba(200,100,255,0)" style="transition:fill 1s 0.9s;"/>
+      <rect id="scan-bras-r" x="106" y="65" width="24" height="90" rx="10" fill="rgba(200,100,255,0)" style="transition:fill 1s 0.9s;"/>
+    </svg>
+    <div class="scan-line"></div>
+  </div>
+  <div class="scan-bar-outer"><div class="scan-bar-inner"></div></div>
+  <div class="scan-metrics">
+    <div class="scan-metric"><div class="val" id="scanRecup">—</div><div class="lbl">Récup %</div></div>
+    <div class="scan-metric"><div class="val" id="scanFat">—</div><div class="lbl">Fatigue</div></div>
+    <div class="scan-metric"><div class="val" id="scanNext">—</div><div class="lbl">À entraîner</div></div>
+  </div>
+</div>
+
+<!-- SVG DEFS -->
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#c9943a"/>
+      <stop offset="100%" style="stop-color:#ff9500"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- FIREWORKS CANVAS -->
+<canvas id="fwCanvas" style="position:fixed;inset:0;pointer-events:none;z-index:450;display:none;"></canvas>
+
+<!-- CELEBRATION -->
+<div class="celebration" id="celebOverlay">
+  <div style="font-size:60px;" id="celebEmoji">🎆</div>
+  <div class="celeb-title" id="celebTitle">SÉANCE TERMINÉE !</div>
+  <div class="celeb-msg" id="celebMsg">Excellent travail Eddy ! Tu repousses tes limites chaque jour.</div>
+  <div class="celeb-stats" id="celebStats"></div>
+  <button class="celeb-close" onclick="closeceleb()">CONTINUER 💪</button>
+</div>
+
+<!-- APP -->
+<div class="app" id="mainApp" style="display:none;">
+  <nav class="nav">
+    <button class="navbtn active" onclick="go('train')">🏋️ Train</button>
+    <button class="navbtn" onclick="go('stats')">📊 Stats</button>
+    <button class="navbtn" onclick="go('nutri')">🥩 Nutri</button>
+    <button class="navbtn" onclick="go('body')">🫀 Corps</button>
+    <button class="navbtn" onclick="go('hist')">📚 Hist.</button>
+    <button class="navbtn" onclick="go('matos')">📦 Matos</button>
+    <button class="navbtn" onclick="go('guide')">📖 Guide</button>
+    <button class="navbtn" onclick="go('coach')">🧠 Coach IA</button>
+  </nav>
+
+  <div class="scroll" id="mainScroll">
+
+    <!-- TRAIN -->
+    <div class="view active" id="view-train">
+      <div class="hdr"><h1>⚒ FORGE</h1><p id="trainSub">Programme Iron • Coach Eddy</p></div>
+      <div style="padding:0 0 8px;">
+        <div class="daytabs" id="dayTabs"></div>
+      </div>
+      <div id="dayContent"></div>
+    </div>
+
+    <!-- STATS -->
+    <div class="view" id="view-stats">
+      <div class="hdr"><h1>📊 STATS</h1><p>Progression & records</p></div>
+      <div class="streak-box">
+        <div class="streak-num" id="streakNum">0</div>
+        <div style="font-size:12px;color:var(--sub);margin-top:4px;">🔥 Semaines consécutives</div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box card-3d"><div class="stat-val" id="stTotal">0</div><div class="stat-lbl">Séances</div></div>
+        <div class="stat-box card-3d"><div class="stat-val" id="stTon">0</div><div class="stat-lbl">Tonnage kg</div></div>
+        <div class="stat-box card-3d"><div class="stat-val" id="st30">0</div><div class="stat-lbl">Séances/30j</div></div>
+        <div class="stat-box card-3d"><div class="stat-val" id="stAvg">0</div><div class="stat-lbl">Moy. séance</div></div>
+      </div>
+      <div class="sec-title">📈 Progression tonnage</div>
+      <div class="chart-wrap">
+        <div class="chart-title">Volume par séance (kg)</div>
+        <canvas id="progressChart" height="160"></canvas>
+      </div>
+      <div class="sec-title">🏆 Records personnels (e1RM)</div>
+      <div class="card" id="prCard"><div class="empty">Logue tes séries pour voir tes PRs</div></div>
+      <div class="sec-title">🗓 Calendrier (30j)</div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px;" id="calGrid"></div>
+      <div id="weekAnalysisCard"></div>
+    </div>
+
+    <!-- NUTRI -->
+    <div class="view" id="view-nutri">
+      <div class="hdr"><h1>🥩 NUTRITION</h1><p>BMR 1632 • TDEE 2530 • Cible 2780 kcal</p></div>
+      <div class="card">
+        <div class="sec-title" style="margin-top:0;">🎯 Bilan du jour</div>
+        <div id="nutri-bilan"></div>
+      </div>
+      <div class="sec-title">💧 Hydratation</div>
+      <div class="card">
+        <div style="font-size:11px;color:var(--sub);margin-bottom:8px;">Cible 3L/j (soudeur + sport)</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="waterGrid"></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px;" id="waterLbl">0/8 verres</div>
+      </div>
+      <div id="mealSects"></div>
+      <div class="sec-title">📚 Comprendre tes macros</div>
+      <div id="nutriGuide"></div>
+    </div>
+
+    <!-- BODY MAP -->
+    <div class="view" id="view-body">
+      <div class="hdr"><h1>🫀 CARTE MUSCULAIRE</h1><p>Visualisation interactive</p></div>
+      <div class="card">
+        <div style="text-align:center;margin-bottom:8px;font-size:11px;color:var(--sub);">Touche un muscle pour les détails</div>
+        <div style="position:relative;margin:0 auto;width:260px;height:380px;">
+          <canvas id="bodyCanvas" width="260" height="380" style="cursor:pointer;" onclick="handleBodyClick(event)"></canvas>
+          <div id="muscle3dRotate" style="position:absolute;top:8px;right:8px;display:flex;gap:6px;">
+            <button onclick="rotateBody(-1)" style="background:rgba(201,148,58,.2);border:1px solid var(--gold);color:var(--gold2);border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;">◀</button>
+            <button onclick="rotateBody(1)" style="background:rgba(201,148,58,.2);border:1px solid var(--gold);color:var(--gold2);border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;">▶</button>
+          </div>
+        </div>
+        <div class="muscle-legend">
+          <div class="leg-item"><div class="leg-dot" style="background:#ff4500;"></div>Très actif</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#ff9500;"></div>Actif</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#c9943a;"></div>Modéré</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#2e2418;"></div>Au repos</div>
+        </div>
+      </div>
+      <div class="card" id="muscleInfoCard">
+        <div class="sec-title" style="margin-top:0;">Sélectionne un muscle</div>
+        <div id="muscleInfoBody"><div class="empty">Clique sur un groupe musculaire pour voir les détails</div></div>
+      </div>
+      <div class="card">
+        <div class="sec-title" style="margin-top:0;">⚡ Volume par groupe (7 derniers jours)</div>
+        <canvas id="muscleChart" height="140"></canvas>
+      </div>
+      <div class="card">
+        <div class="sec-title" style="margin-top:0;">📋 Statut musculaire</div>
+        <div id="muscleStatus"></div>
+      </div>
+    </div>
+
+    <!-- HISTORIQUE -->
+    <div class="view" id="view-hist">
+      <div class="hdr"><h1>📚 HISTORIQUE</h1><p>Toutes tes séances</p></div>
+      <div id="histList"><div class="empty">Aucune séance terminée</div></div>
+    </div>
+
+    <!-- MATOS -->
+    <div class="view" id="view-matos">
+      <div class="hdr"><h1>📦 MON MATOS</h1><p>Inventaire maison</p></div>
+      <div class="card" id="matosCard"></div>
+      <div class="card" style="margin-top:10px;">
+        <div class="sec-title" style="margin-top:0;">🔢 Calculateur de plaques</div>
+        <div style="font-size:11px;color:var(--sub);margin-bottom:8px;">Barre = 6 kg · Saisie = charge totale visée</div>
+        <input type="number" class="plate-inp" id="plateInp" placeholder="Ex: 56 kg" oninput="calcP(this.value)">
+        <div class="plate-res" id="plateRes">Saisis un poids cible.</div>
+      </div>
+    </div>
+
+    <!-- GUIDE -->
+    <div class="view" id="view-guide">
+      <div class="hdr"><h1>📖 GUIDE</h1><p>Tout comprendre pour progresser</p></div>
+      <div id="guideContent"></div>
+    </div>
+
+    <!-- COACH IA -->
+    <div class="view" id="view-coach">
+      <div class="hdr"><h1>🧠 COACH IA</h1><p>Iron · Spécialisé muscu · Connaît ton matos</p></div>
+      <div class="coach-chat" id="coachChat">
+        <div class="msg ai"><div class="ai-lbl">Iron Coach</div>Salut Eddy ! 💪 Je suis Iron, ton coach IA personnel. Je connais ton programme complet 5 jours, ton inventaire matos (barre 6kg, ~100kg disques, KB 12kg, haltères 12kg, banc, barre de traction, vélo), et ton profil (43 ans, 72kg, 1m73, lombaires à surveiller).<br><br>Règles d'or : Tempo 3-0-1-0, repos 90s/120s, surcharge progressive +1kg. Je ne propose jamais un exercice sans le matos nécessaire. Pose-moi n'importe quelle question ! 🔥</div>
+      </div>
+      <div style="height:150px;"></div>
+    </div>
+
+  </div><!-- /scroll -->
+
+  <!-- COACH INPUT -->
+  <div class="coach-inp-row" id="coachRow">
+    <textarea class="coach-ta" id="coachTa" placeholder="Pose ta question à Iron..." rows="1" oninput="autoRes(this)"></textarea>
+    <button class="coach-send" onclick="sendCoach()">↑</button>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bot-nav">
+    <button class="bn active" onclick="go('train')" id="bn-train"><span class="ic">🏋️</span>Train</button>
+    <button class="bn" onclick="go('stats')" id="bn-stats"><span class="ic">📊</span>Stats</button>
+    <button class="bn" onclick="go('body')" id="bn-body"><span class="ic">🫀</span>Corps</button>
+    <button class="bn" onclick="go('nutri')" id="bn-nutri"><span class="ic">🥩</span>Nutri</button>
+    <button class="bn" onclick="go('coach')" id="bn-coach"><span class="ic">🧠</span>Coach</button>
+  </div>
+</div>
+
+<!-- REST OVERLAY -->
+<div class="rest-overlay" id="restOv">
+  <div style="font-family:'Barlow Condensed',sans-serif;font-size:16px;color:var(--sub);letter-spacing:.15em;text-transform:uppercase;">⏱ REPOS</div>
+  <div class="rest-ring">
+    <svg viewBox="0 0 200 200">
+      <circle class="rest-track" cx="100" cy="100" r="88"/>
+      <circle class="rest-prog" id="restC" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="0"/>
+    </svg>
+    <div class="rest-num" id="restN">90</div>
+  </div>
+  <div class="rest-lbl" id="restExoName"></div>
+  <div class="rest-btns">
+    <button class="rest-btn" onclick="adjRest(-15)">−15s</button>
+    <button class="rest-btn primary" onclick="skipR()">Skip ✓</button>
+    <button class="rest-btn" onclick="adjRest(15)">+15s</button>
+  </div>
+</div>
+
+<!-- HIIT OVERLAY -->
+<div class="hiit-overlay" id="hiitOv">
+  <div class="hiit-round" id="hiitRound">Round 1/8</div>
+  <div class="hiit-phase-lbl work" id="hiitPhase">SPRINT</div>
+  <div class="hiit-big" id="hiitNum">30</div>
+  <div style="font-size:12px;color:var(--sub);" id="hiitInfo">En selle !</div>
+  <div class="hiit-prog-bar"><div class="hiit-prog-fill" id="hiitBar" style="width:100%;"></div></div>
+  <button class="hiit-stop" onclick="stopHIIT()">■ Arrêter</button>
+</div>
+
+<!-- PHOTO OVERLAY -->
+<div class="photo-overlay" id="photoOv">
+  <div style="font-family:'Orbitron',monospace;font-size:18px;color:var(--gold2);">📷 ANALYSE REPAS</div>
+  <img id="photoImg" class="photo-preview" src="" alt="">
+  <div class="photo-result" id="photoRes" style="display:none;"></div>
+  <div class="photo-btns">
+    <div class="photo-btn-a" onclick="closePhoto()">Annuler</div>
+    <div class="photo-btn-a ok" id="photoOkBtn" style="display:none;" onclick="addPhoto()">✓ Ajouter</div>
+  </div>
+  <input type="file" id="fileInp" accept="image/*" capture="environment" style="display:none;" onchange="handlePhoto(this)">
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+//  PROGRAMME IRON
+// ============================================================
+const PROGRAM = {
+  0:{
+    day:'LUNDI', icon:'💪', focus:'PECS + RAPPEL TRICEPS',
+    tag:'pecs', color:'#ff8c00', restBig:120, restSmall:90,
+    exos:[
+      {id:'dc',    name:'Dév. Couché Barre',          tag:'force', sets:4, reps:'10', weight:'56 kg total',   note:'Barre 6kg + 10×5kg',      restTime:120, muscles:['pecs','triceps']},
+      {id:'di',    name:'Dév. Incliné Haltère',        tag:'vol',   sets:3, reps:'12', weight:'17 kg/main',   note:'Haltère 2kg + 3×5kg',     restTime:120, muscles:['pecs']},
+      {id:'ec',    name:'Écartés Couché',               tag:'vol',   sets:3, reps:'15', weight:'9 kg/main',    note:'Haltère 2+5+2×1kg',       restTime:90,  muscles:['pecs']},
+      {id:'dips',  name:'Dips au Banc',                 tag:'vol',   sets:3, reps:'Max','weight':'PDC',         note:'Focus triceps',            restTime:90,  muscles:['triceps','pecs']},
+    ]
+  },
+  1:{
+    day:'MARDI', icon:'🔙', focus:'DOS + RAPPEL BICEPS',
+    tag:'dos', color:'#4a9eff', restBig:120, restSmall:90,
+    exos:[
+      {id:'trac',  name:'Tractions Barre Fixe',        tag:'force', sets:4, reps:'Max','weight':'PDC',         note:'Pronation',               restTime:120, muscles:['dos','biceps']},
+      {id:'row',   name:'Rowing Barre',                 tag:'force', sets:4, reps:'10', weight:'46 kg total',  note:'Barre 6kg + 8×5kg',       restTime:120, muscles:['dos']},
+      {id:'pull',  name:'Pull-over Haltère',            tag:'vol',   sets:3, reps:'15', weight:'12 kg fixe',   note:'Grand dorsal',            restTime:90,  muscles:['dos']},
+      {id:'curlm', name:'Curl Marteau',                 tag:'vol',   sets:3, reps:'12', weight:'12 kg fixes',  note:'Biceps + brachial',       restTime:90,  muscles:['biceps']},
+    ]
+  },
+  2:{
+    day:'MERCREDI', icon:'🦵', focus:'JAMBES + HIIT',
+    tag:'jambes', color:'#22c55e', restBig:120, restSmall:90,
+    exos:[
+      {id:'gob',   name:'Gobelet Squat KB',             tag:'force', sets:4, reps:'20', weight:'KB 12 kg',     note:'Tempo lent',              restTime:120, muscles:['quadriceps','fessiers']},
+      {id:'fent',  name:'Fentes Bulgares',               tag:'vol',   sets:3, reps:'12/j',weight:'12 kg/main',  note:'Haltères 12kg fixes',     restTime:120, muscles:['quadriceps','fessiers']},
+      {id:'srdl',  name:'Soulevé Jambes Tendues',        tag:'force', sets:4, reps:'12', weight:'56 kg total',  note:'Barre 6kg + 10×5kg',     restTime:120, muscles:['ischio','fessiers']},
+    ],
+    hiit:{protocol:'Vélo 15 min',detail:'30s Sprint / 30s Récup × 15',workT:30,restT:30,rounds:15}
+  },
+  3:{
+    day:'JEUDI', icon:'🏋️', focus:'ÉPAULES + RAPPEL PECS',
+    tag:'epaules', color:'#a78bfa', restBig:120, restSmall:90,
+    exos:[
+      {id:'dma',   name:'Dév. Militaire Assis',         tag:'force', sets:4, reps:'10', weight:'14 kg/main',   note:'Haltère 2+2×5+2×1kg',    restTime:120, muscles:['epaules','triceps']},
+      {id:'elat',  name:'Élévations Latérales',          tag:'vol',   sets:4, reps:'15', weight:'7 kg/main',    note:'Haltère 2+5kg',           restTime:90,  muscles:['epaules']},
+      {id:'oiseau',name:'Oiseau sur Banc',               tag:'vol',   sets:3, reps:'15', weight:'4 kg/main',    note:'Haltère 2+2×1kg',         restTime:90,  muscles:['epaules']},
+      {id:'pompes',name:'Pompes Classiques',              tag:'vol',   sets:3, reps:'Max','weight':'PDC',         note:'Focus congestion pecs',   restTime:90,  muscles:['pecs','triceps']},
+    ]
+  },
+  4:{
+    day:'VENDREDI', icon:'💪', focus:'BRAS (Bicep/Tricep) + HIIT',
+    tag:'bras', color:'#f472b6', restBig:90, restSmall:90,
+    exos:[
+      {id:'bfront', name:'Barre au Front',              tag:'force', sets:3, reps:'12', weight:'26 kg total',   note:'Barre 6kg + 4×5kg',       restTime:90, muscles:['triceps']},
+      {id:'curlb',  name:'Curl à la Barre',              tag:'force', sets:3, reps:'10', weight:'30 kg total',  note:'Barre 6+4×5+2×2kg',       restTime:90, muscles:['biceps']},
+      {id:'extric', name:'Extension Triceps Haltère',    tag:'vol',   sets:3, reps:'12', weight:'12 kg fixe',   note:'',                         restTime:90, muscles:['triceps']},
+      {id:'curlc',  name:'Curl Concentré',               tag:'vol',   sets:3, reps:'12', weight:'10 kg/main',   note:'Haltère 2+5+2+1kg',       restTime:90, muscles:['biceps']},
+    ],
+    hiit:{protocol:'Vélo 15 min',detail:'30s Sprint / 30s Récup × 15',workT:30,restT:30,rounds:15}
+  }
+};
+
+const MUSCLE_COLORS = {
+  pecs:       {active:'#ff6b00', name:'Pectoraux',    emoji:'💪'},
+  dos:        {active:'#4a9eff', name:'Dos',           emoji:'🔙'},
+  biceps:     {active:'#f472b6', name:'Biceps',        emoji:'💪'},
+  triceps:    {active:'#a78bfa', name:'Triceps',       emoji:'💪'},
+  epaules:    {active:'#818cf8', name:'Épaules',       emoji:'🏋️'},
+  quadriceps: {active:'#22c55e', name:'Quadriceps',    emoji:'🦵'},
+  ischio:     {active:'#16a34a', name:'Ischio-jambiers',emoji:'🦵'},
+  fessiers:   {active:'#84cc16', name:'Fessiers',      emoji:'🍑'},
+  mollets:    {active:'#10b981', name:'Mollets',       emoji:'🦵'},
+};
+
+const CELEBRATIONS = [
+  {title:'BEAST MODE ACTIVÉ !', msg:'Eddy tu es une machine ! Chaque répétition forge un meilleur toi.'},
+  {title:'OBJECTIF ATTEINT !', msg:'Session 100% complète ! Ton corps se transforme séance après séance.'},
+  {title:'IRON WILL !', msg:'43 ans et tu cartonnes ! La régularité est la clé. Continue comme ça !'},
+  {title:'WARRIOR MINDSET !', msg:'Séance bouclée ! Maintenant mange bien et dors — la magie opère la nuit.'},
+  {title:'NO PAIN, NO GAIN !', msg:'Tu viens de prouver que tu es plus fort que tes excuses. Respect Eddy !'},
+];
+
+// ============================================================
+//  STATE
+// ============================================================
+let curView='train', curDay=0;
+let checks={}, logs={}, history=[], prs={}, water=0;
+let mealExtras={breakfast:[],lunch:[],snack:[],dinner:[]};
+let restTimer=null, restTotal=90, restLeft=90;
+let hiitTimer=null, hiitS={};
+let photoMeal=null, pendingMacros=null;
+let bodyRotation=0;
+let coachHistory=[];
+let weekAI='';
+
+function loadS(){
+  try{
+    const s=JSON.parse(localStorage.getItem('forge2')||'{}');
+    checks=s.checks||{}; logs=s.logs||{}; history=s.history||[];
+    prs=s.prs||{}; water=s.water||0;
+    mealExtras=s.mealExtras||{breakfast:[],lunch:[],snack:[],dinner:[]};
+    weekAI=s.weekAI||'';
+  }catch(e){}
+}
+function saveS(){
+  localStorage.setItem('forge2',JSON.stringify({checks,logs,history,prs,water,mealExtras,weekAI}));
+}
+loadS();
+
+// ============================================================
+//  SCAN INTRO
+// ============================================================
+function runScan(){
+  setTimeout(()=>{
+    document.getElementById('scan-pecs').style.fill='rgba(255,100,0,0.35)';
+    document.getElementById('scan-dos').style.fill='rgba(74,158,255,0.35)';
+    document.getElementById('scan-jambes').style.fill='rgba(34,197,94,0.3)';
+    document.getElementById('scan-bras-l').style.fill='rgba(164,122,254,0.35)';
+    document.getElementById('scan-bras-r').style.fill='rgba(164,122,254,0.35)';
+  },600);
+
+  const today=new Date().getDay();
+  const dayMap={1:0,2:1,3:2,4:3,5:4};
+  const todayIdx=dayMap[today];
+
+  // Compute recovery from last sessions
+  const now=Date.now();
+  const recent=history.filter(h=>now-h.ts<48*3600*1000).length;
+  const recup=Math.max(0,100-recent*30);
+  const fatigue=recent*25;
+  const nextDay=todayIdx!==undefined?PROGRAM[todayIdx].focus.split(' ')[0]:'REST';
+
+  setTimeout(()=>{
+    document.getElementById('scanRecup').textContent=recup+'%';
+    document.getElementById('scanFat').textContent=fatigue+'%';
+    document.getElementById('scanNext').textContent=nextDay;
+  },1000);
+
+  setTimeout(()=>{
+    document.getElementById('scanOverlay').style.opacity='0';
+    document.getElementById('scanOverlay').style.transition='opacity .5s';
+    setTimeout(()=>{
+      document.getElementById('scanOverlay').style.display='none';
+      document.getElementById('mainApp').style.display='flex';
+      // set today's day
+      if(todayIdx!==undefined)curDay=todayIdx;
+      initApp();
+    },500);
+  },2400);
+}
+runScan();
+
+// ============================================================
+//  INIT
+// ============================================================
+function initApp(){
+  renderDayTabs();
+  renderDayContent();
+  renderGuide();
+  renderMatos();
+  drawBodyCanvas();
+  renderMuscleStatus();
+  renderNutriGuide();
+}
+
+// ============================================================
+//  NAV
+// ============================================================
+function go(v){
+  curView=v;
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.bn').forEach(x=>x.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.navbtn').forEach(b=>{
+    if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+v+"'"))b.classList.add('active');
+  });
+  const bn=document.getElementById('bn-'+v);
+  if(bn)bn.classList.add('active');
+  document.getElementById('coachRow').classList.toggle('show',v==='coach');
+  document.getElementById('mainScroll').scrollTop=0;
+  if(v==='stats')renderStats();
+  if(v==='hist')renderHist();
+  if(v==='nutri')renderNutri();
+  if(v==='body'){drawBodyCanvas();renderMuscleStatus();}
+}
+
+// ============================================================
+//  TRAIN
+// ============================================================
+function renderDayTabs(){
+  const t=document.getElementById('dayTabs');
+  t.innerHTML=Object.values(PROGRAM).map((d,i)=>`
+    <button class="daybtn${i===curDay?' active':''}" onclick="selDay(${i})">
+      <span class="day-icon">${d.icon}</span>${d.day}<br>
+      <span style="font-size:9px;color:${i===curDay?'#0a0805':'var(--muted)'};">${d.focus.split(' ')[0]}</span>
+    </button>`).join('');
+}
+function selDay(d){curDay=d;renderDayTabs();renderDayContent();}
+
+function getWK(){
+  const n=new Date(),j=new Date(n.getFullYear(),0,1);
+  const w=Math.ceil(((n-j)/86400000+j.getDay()+1)/7);
+  return `${n.getFullYear()}_w${w}`;
+}
+function skey(day){return `d${day}_${getWK()}`;}
+
+function renderDayContent(){
+  const day=PROGRAM[curDay];
+  const sk=skey(curDay);
+  const total=day.exos.length;
+  const done=day.exos.filter(e=>checks[sk+'_'+e.id]).length;
+  const pct=Math.round(done/total*100);
+
+  let html=`<div class="card card-3d" style="border-left:3px solid ${day.color};">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <div style="font-family:'Orbitron',monospace;font-size:14px;color:${day.color};">${day.icon} ${day.day}</div>
+        <div style="font-size:12px;color:var(--sub);margin-top:3px;">${day.focus}</div>
+        <div style="margin-top:6px;font-size:11px;color:var(--muted);">⏱ Gros muscles: 120s · Petits: 90s · Tempo: 3-0-1-0</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-family:'Orbitron',monospace;font-size:22px;color:${day.color};">${pct}%</div>
+        <div style="font-size:10px;color:var(--sub);">complété</div>
+      </div>
+    </div>
+    <div class="prog-bar" style="margin-top:10px;"><div class="prog-fill" style="width:${pct}%;"></div></div>
+  </div>`;
+
+  // EXERCISES
+  day.exos.forEach(exo=>{
+    const ck=sk+'_'+exo.id;
+    const isDone=!!checks[ck];
+    const logList=logs[ck]||[];
+    const e1=calcE1(logList);
+    const pr=prs[exo.id]||0;
+    const isPR=e1>pr&&e1>0;
+    html+=`<div class="exo-card${isDone?' done-card':''}">
+      <div class="exo-head">
+        <div class="exo-check${isDone?' done':''}" onclick="chk('${ck}','${exo.id}',${exo.restTime})">${isDone?'✓':''}</div>
+        <div style="flex:1;">
+          <div class="exo-name${isDone?' striked':''}">${exo.name}${isPR?' 🏆':''}</div>
+          <div class="exo-meta"><span class="tag tag-${exo.tag}">${exo.tag}</span> ${exo.sets} séries × ${exo.reps}</div>
+          <div class="exo-weight-badge">⚖️ ${exo.weight}${exo.note?' • '+exo.note:''}</div>
+          ${e1>0?`<div class="e1rm">e1RM : ${e1.toFixed(1)} kg${isPR?' 🆕 PR !':''}</div>`:''}
+          ${logList.length?`<div class="sets-done">✅ ${logList.map(l=>`${l.w}kg×${l.r}${l.rpe?'@RPE'+l.rpe:''}`).join(' | ')}</div>`:''}
+          <span class="log-btn" onclick="openLog('${ck}')">📝 Logger série</span>
+        </div>
+      </div>
+      <div class="log-panel" id="lp_${ck}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <div><div class="log-lbl">Poids (kg)</div><input type="number" class="log-inp" id="lw_${ck}" step="0.5" placeholder="${exo.weight.replace(/[^0-9.]/g,'')||'?'}"></div>
+          <div><div class="log-lbl">Reps</div><input type="number" class="log-inp" id="lr_${ck}" placeholder="${exo.reps}"></div>
+        </div>
+        <div style="font-size:10px;color:var(--sub);margin-bottom:5px;">RPE ressenti</div>
+        <div class="rpe-row" id="rpe_${ck}">${[6,7,8,9,10].map(r=>`<button class="rpe-btn" onclick="selRPE('${ck}',${r},this)">${r}</button>`).join('')}</div>
+        <button class="save-set-btn" onclick="saveSet('${ck}','${exo.id}',${exo.muscles?JSON.stringify(exo.muscles).replace(/"/g,"'"):'[]'})">💾 Enregistrer</button>
+      </div>
+    </div>`;
+  });
+
+  // HIIT
+  if(day.hiit){
+    html+=`<div class="card" style="background:linear-gradient(135deg,rgba(255,69,0,.1),var(--bg3));border-color:rgba(255,69,0,.3);">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;color:#ff6b35;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;">🔥 HIIT — ${day.hiit.protocol}</div>
+      <div style="font-size:13px;color:var(--text);margin-bottom:4px;">${day.hiit.detail}</div>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button onclick="startHIIT(${day.hiit.workT},${day.hiit.restT},${day.hiit.rounds},'${day.hiit.detail}')" style="flex:1;background:linear-gradient(135deg,#ff4500,#ff9500);color:#fff;border:none;border-radius:10px;padding:10px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:900;cursor:pointer;text-transform:uppercase;letter-spacing:.08em;">▶ Démarrer HIIT</button>
+      </div>
+    </div>`;
+  }
+
+  document.getElementById('dayContent').innerHTML=html;
+  document.getElementById('trainSub').textContent=`Iron Coach • ${day.day} — ${day.focus}`;
+}
+
+function chk(ck,exoId,restT){
+  checks[ck]=!checks[ck];
+  saveS();
+  if(checks[ck]){
+    const ll=logs[ck]||[];
+    const e1=calcE1(ll);
+    if(e1>0&&e1>(prs[exoId]||0)){prs[exoId]=e1;saveS();showT('🏆 PR : '+e1.toFixed(1)+' kg !');}
+    startRest(restT||90,exoId);
+    updateMuscleVolumeForExo(exoId);
+  }
+  renderDayContent();
+  checkDone();
+}
+
+function openLog(ck){document.getElementById('lp_'+ck)?.classList.toggle('open');}
+
+function selRPE(ck,r,btn){
+  document.querySelectorAll(`#rpe_${ck} .rpe-btn`).forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  btn.dataset.val=r;
+}
+
+function saveSet(ck,exoId,muscles){
+  const w=parseFloat(document.getElementById('lw_'+ck)?.value||0);
+  const r=parseInt(document.getElementById('lr_'+ck)?.value||0);
+  const rpeEl=document.querySelector(`#rpe_${ck} .rpe-btn.sel`);
+  const rpe=rpeEl?parseInt(rpeEl.textContent):null;
+  if(!w||!r){showT('⚠️ Saisis poids et reps !');return;}
+  if(!logs[ck])logs[ck]=[];
+  logs[ck].push({w,r,rpe,ts:Date.now()});
+  const e1=calcE1(logs[ck]);
+  if(e1>(prs[exoId]||0)){prs[exoId]=e1;}
+  saveS();
+  if(rpe&&rpe<=7)showT('💡 RPE bas → +1 kg la prochaine fois !');
+  else showT('✅ Série enregistrée !');
+  document.getElementById('lp_'+ck)?.classList.remove('open');
+  renderDayContent();
+}
+
+function calcE1(ll){
+  if(!ll||!ll.length)return 0;
+  return Math.max(...ll.map(l=>l.w*(1+l.r/30)));
+}
+
+function checkDone(){
+  const day=PROGRAM[curDay];
+  const sk=skey(curDay);
+  const allDone=day.exos.every(e=>checks[sk+'_'+e.id]);
+  if(!allDone)return;
+  const tonnage=day.exos.reduce((s,e)=>{
+    const ll=logs[sk+'_'+e.id]||[];
+    return s+ll.reduce((a,l)=>a+l.w*l.r,0);
+  },0);
+  const existing=history.find(h=>h.sk===sk&&h.day===curDay);
+  if(!existing){
+    history.push({sk,day:curDay,dayName:PROGRAM[curDay].focus,date:new Date().toLocaleDateString('fr-FR'),ts:Date.now(),tonnage:tonnage.toFixed(0),sets:day.exos.length});
+    saveS();
+    showCelebration(tonnage);
+    launchFireworks();
+  }
+}
+
+// ============================================================
+//  REST
+// ============================================================
+function startRest(dur,exoId){
+  stopRest();
+  restTotal=dur; restLeft=dur;
+  document.getElementById('restOv').classList.add('show');
+  document.getElementById('restExoName').textContent=exoId||'';
+  updRest();
+  restTimer=setInterval(()=>{
+    restLeft--;
+    if(restLeft<=0){stopRest();vib();beep(880,300);}
+    else{if(restLeft<=3)beep(440,100);updRest();}
+  },1000);
+}
+function updRest(){
+  document.getElementById('restN').textContent=restLeft;
+  document.getElementById('restC').style.strokeDashoffset=553*(1-restLeft/restTotal);
+}
+function stopRest(){clearInterval(restTimer);document.getElementById('restOv').classList.remove('show');}
+function skipR(){stopRest();}
+function adjRest(d){restLeft=Math.max(5,restLeft+d);restTotal=Math.max(5,restTotal+d);updRest();}
+
+// ============================================================
+//  HIIT
+// ============================================================
+function startHIIT(wT,rT,rounds,label){
+  hiitS={wT,rT,rounds,label,round:1,isWork:true,left:wT};
+  document.getElementById('hiitOv').classList.add('show');
+  updHIIT();
+  clearInterval(hiitTimer);
+  hiitTimer=setInterval(()=>{
+    hiitS.left--;
+    if(hiitS.left<=0){
+      if(hiitS.isWork){
+        if(hiitS.round>=hiitS.rounds){stopHIIT();showT('🔥 HIIT terminé !');beep(660,600);return;}
+        hiitS.isWork=false;hiitS.left=hiitS.rT;beep(440,150);
+      }else{hiitS.isWork=true;hiitS.round++;hiitS.left=hiitS.wT;beep(880,200);}
+    }
+    updHIIT();
+  },1000);
+}
+function updHIIT(){
+  const s=hiitS,tot=s.isWork?s.wT:s.rT;
+  document.getElementById('hiitRound').textContent=`Round ${s.round}/${s.rounds}`;
+  document.getElementById('hiitPhase').textContent=s.isWork?'🚴 SPRINT':'😮‍💨 RÉCUP';
+  document.getElementById('hiitPhase').className='hiit-phase-lbl '+(s.isWork?'work':'rest');
+  document.getElementById('hiitNum').textContent=s.left;
+  document.getElementById('hiitBar').style.width=(s.left/tot*100)+'%';
+}
+function stopHIIT(){clearInterval(hiitTimer);document.getElementById('hiitOv').classList.remove('show');}
+
+// ============================================================
+//  AUDIO / VIBRATION
+// ============================================================
+function beep(f,d){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;g.gain.value=.25;o.start();setTimeout(()=>{o.stop();c.close();},d);}catch(e){}}
+function vib(){try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){}}
+
+// ============================================================
+//  FIREWORKS
+// ============================================================
+function launchFireworks(){
+  const cv=document.getElementById('fwCanvas');
+  cv.style.display='block';
+  cv.width=window.innerWidth;cv.height=window.innerHeight;
+  const ctx=cv.getContext('2d');
+  const particles=[];
+  const colors=['#c9943a','#e8b862','#ff9500','#ff4500','#f5d08a','#fff','#ffd700','#ff6b35'];
+  for(let i=0;i<8;i++){
+    const cx=Math.random()*cv.width,cy=Math.random()*cv.height*.6;
+    for(let j=0;j<80;j++){
+      const angle=Math.random()*Math.PI*2,speed=Math.random()*8+2;
+      particles.push({x:cx,y:cy,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-3,color:colors[Math.floor(Math.random()*colors.length)],alpha:1,size:Math.random()*4+2,gravity:.12});
+    }
+  }
+  let frame=0;
+  function anim(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    particles.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.vy+=p.gravity;p.alpha-=.015;
+      ctx.globalAlpha=Math.max(0,p.alpha);
+      ctx.fillStyle=p.color;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    frame++;
+    if(frame<200)requestAnimationFrame(anim);
+    else{cv.style.display='none';ctx.clearRect(0,0,cv.width,cv.height);}
+  }
+  requestAnimationFrame(anim);
+}
+
+// ============================================================
+//  CELEBRATION
+// ============================================================
+function showCelebration(tonnage){
+  const c=CELEBRATIONS[Math.floor(Math.random()*CELEBRATIONS.length)];
+  document.getElementById('celebTitle').textContent=c.title;
+  document.getElementById('celebMsg').textContent=c.msg;
+  document.getElementById('celebStats').innerHTML=`
+    <div class="celeb-stat"><div class="v">${parseFloat(tonnage).toFixed(0)}</div><div class="l">kg soulevés</div></div>
+    <div class="celeb-stat"><div class="v">${PROGRAM[curDay].exos.length}</div><div class="l">exercices</div></div>
+    <div class="celeb-stat"><div class="v">${history.length}</div><div class="l">séances total</div></div>
+  `;
+  const emojis=['🎆','🎇','✨','🎉','🏆','🔥','💥'];
+  document.getElementById('celebEmoji').textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  document.getElementById('celebOverlay').classList.add('show');
+}
+function closeceleb(){document.getElementById('celebOverlay').classList.remove('show');}
+
+// ============================================================
+//  BODY CANVAS (Muscle Map)
+// ============================================================
+let muscleVolumes={pecs:0,dos:0,biceps:0,triceps:0,epaules:0,quadriceps:0,ischio:0,fessiers:0,mollets:0};
+
+function updateMuscleVolumeForExo(exoId){
+  Object.values(PROGRAM).forEach(day=>{
+    day.exos.forEach(exo=>{
+      if(exo.id===exoId&&exo.muscles){
+        exo.muscles.forEach(m=>{if(muscleVolumes[m]!==undefined)muscleVolumes[m]+=1;});
+      }
+    });
+  });
+}
+
+// Recalculate volumes from recent history
+function calcMuscleVolumes(){
+  const mv={pecs:0,dos:0,biceps:0,triceps:0,epaules:0,quadriceps:0,ischio:0,fessiers:0,mollets:0};
+  const recent=history.filter(h=>Date.now()-h.ts<7*86400000);
+  recent.forEach(h=>{
+    const day=PROGRAM[h.day];
+    if(!day)return;
+    day.exos.forEach(exo=>{
+      const ck=h.sk+'_'+exo.id;
+      if(checks[ck]&&exo.muscles){exo.muscles.forEach(m=>{if(mv[m]!==undefined)mv[m]+=2;});}
+    });
+  });
+  return mv;
+}
+
+let bodyView='front';
+function rotateBody(dir){
+  const views=['front','side','back'];
+  let idx=views.indexOf(bodyView)+dir;
+  if(idx<0)idx=2;if(idx>2)idx=0;
+  bodyView=views[idx];
+  drawBodyCanvas();
+}
+
+function drawBodyCanvas(){
+  const cv=document.getElementById('bodyCanvas');
+  if(!cv)return;
+  const ctx=cv.getContext('2d');
+  const W=260,H=380;
+  ctx.clearRect(0,0,W,H);
+  const mv=calcMuscleVolumes();
+  const maxV=Math.max(1,...Object.values(mv));
+
+  function getColor(muscle,alpha){
+    if(!mv[muscle])return `rgba(46,36,24,${alpha||0.8})`;
+    const int=mv[muscle]/maxV;
+    if(int>0.7)return `rgba(255,69,0,${alpha||0.85})`;
+    if(int>0.4)return `rgba(255,149,0,${alpha||0.8})`;
+    return `rgba(201,148,58,${alpha||0.7})`;
+  }
+
+  // Draw glow helper
+  function drawMuscle(regions,muscle){
+    const color=getColor(muscle);
+    const hasActivity=mv[muscle]>0;
+    ctx.save();
+    if(hasActivity){
+      const int=Math.min(mv[muscle]/maxV,1);
+      ctx.shadowColor=color;
+      ctx.shadowBlur=20*int;
+    }
+    ctx.fillStyle=color;
+    ctx.strokeStyle='rgba(201,148,58,0.3)';
+    ctx.lineWidth=1;
+    regions.forEach(r=>{
+      ctx.beginPath();
+      r(ctx);
+      ctx.fill();
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  if(bodyView==='front'){
+    // Head
+    ctx.fillStyle='#2e2418';ctx.strokeStyle='rgba(201,148,58,0.4)';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.ellipse(130,38,22,28,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    // Neck
+    ctx.fillStyle='#2e2418';ctx.fillRect(122,62,16,18);
+
+    // PECS
+    drawMuscle([ctx=>{ctx.ellipse(110,105,28,22,-.15,0,Math.PI*2);},'pecs' in mv],'pecs');
+    ctx.save();ctx.fillStyle=getColor('pecs');ctx.strokeStyle='rgba(201,148,58,0.3)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.ellipse(110,105,28,22,-.15,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(150,105,28,22,.15,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.restore();
+    
+    // EPAULES (delts)
+    ctx.save();ctx.fillStyle=getColor('epaules');ctx.strokeStyle='rgba(201,148,58,0.3)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.ellipse(82,88,16,20,-.3,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(178,88,16,20,.3,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.restore();
+
+    // ABS (core)
+    ctx.save();ctx.fillStyle='rgba(46,36,24,0.8)';ctx.strokeStyle='rgba(201,148,58,0.2)';ctx.lineWidth=1;
+    for(let i=0;i<3;i++){
+      ctx.beginPath();ctx.ellipse(116,130+i*18,16,8,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+      ctx.beginPath();ctx.ellipse(144,130+i*18,16,8,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    }
+    ctx.restore();
+
+    // BICEPS
+    ctx.save();ctx.fillStyle=getColor('biceps');ctx.strokeStyle='rgba(201,148,58,0.3)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.ellipse(68,130,10,28,-.1,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(192,130,10,28,.1,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.restore();
+
+    // TRICEPS (back of arms visible front)
+    ctx.save();ctx.fillStyle=getColor('triceps');ctx.fillStyle=getColor('triceps');ctx.strokeStyle='rgba(201,148,58,0.2)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.ellipse(61,140,7,22,-.2,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(199,140,7,22,.2,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.restore();
+
+    // FOREARMS
+    ctx.save();ctx.fillStyle='#2e2418';ctx.strokeStyle='rgba(201,148,58,0.2)';
+    ctx.beginPath();ctx.ellipse(62,182,8,24,-.1,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(198,182,8,24,.1,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.restore();
+
+    // Body torso
+    ctx.save();ctx.fillStyle='rgba(20,16,10,0.5)';ctx.strokeStyle='rgba(201,148,58,0.2)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(88,80);ctx.lineTo(80,200);ctx.lineTo(180,200);ctx.lineTo(172,80);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.restore();
+
+    // QUADRICEPS
+    ctx.save();ctx.fillStyle=getColor('quadriceps');ctx.strokeStyle='rgba(201,148,58,0.3)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.ellipse(110,275,22,52,-.05,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(150,275,22,52,.05,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.restore();
+
+    // FESSIERS (visible front)
+    ctx.save();ctx.fillStyle=getColor('fessiers');ctx.strokeStyle='rgba(201,148,58,0.2)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.ellipse(110,208,24,20,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(150,208,24,20,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.restore();
+
+    // MOLLETS
+    ctx.save();ctx.fillStyle=getColor('mollets');ctx.strokeStyle='rgba(201,148,58,0.2)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.ellipse(110,345,14,26,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(150,345,14,26,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.restore();
+
+    // Labels
+    ctx.fillStyle='rgba(201,148,58,0.7)';ctx.font='9px Inter';ctx.textAlign='center';
+    if(mv.pecs>0){ctx.fillStyle='#ff9500';ctx.fillText('PECS',130,90);}
+    if(mv.epaules>0){ctx.fillStyle=getColor('epaules');ctx.fillText('ÉP',82,76);ctx.fillText('ÉP',178,76);}
+    if(mv.biceps>0){ctx.fillStyle=getColor('biceps');ctx.fillText('BI',68,116);ctx.fillText('BI',192,116);}
+    if(mv.quadriceps>0){ctx.fillStyle=getColor('quadriceps');ctx.fillText('QUAD',130,258);}
+
+    // View label
+    ctx.fillStyle='rgba(201,148,58,0.4)';ctx.font='10px Barlow Condensed';ctx.textAlign='center';
+    ctx.fillText('VUE FRONTALE',130,375);
+
+  } else if(bodyView==='back'){
+    // Head back
+    ctx.fillStyle='#2e2418';ctx.strokeStyle='rgba(201,148,58,0.3)';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.ellipse(130,38,22,28,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillRect(122,62,16,18);
+
+    // DOS
+    ctx.save();ctx.fillStyle=getColor('dos');ctx.strokeStyle='rgba(201,148,58,0.3)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(82,80);ctx.lineTo(75,190);ctx.lineTo(130,175);ctx.lineTo(185,190);ctx.lineTo(178,80);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.restore();
+
+    // ISCHIO
+    ctx.save();ctx.fillStyle=getColor('ischio');ctx.strokeStyle='rgba(201,148,58,0.3)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.ellipse(110,300,20,46,-.05,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(150,300,20,46,.05,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.restore();
+
+    // FESSIERS BACK
+    ctx.save();ctx.fillStyle=getColor('fessiers');ctx.strokeStyle='rgba(201,148,58,0.3)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.ellipse(110,210,26,24,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(150,210,26,24,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.restore();
+
+    // TRICEPS BACK
+    ctx.save();ctx.fillStyle=getColor('triceps');ctx.strokeStyle='rgba(201,148,58,0.3)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.ellipse(68,140,12,30,-.1,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(192,140,12,30,.1,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.restore();
+
+    // EPAULES BACK
+    ctx.save();ctx.fillStyle=getColor('epaules');ctx.strokeStyle='rgba(201,148,58,0.3)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.ellipse(80,88,18,20,-.2,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(180,88,18,20,.2,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.restore();
+
+    // Labels
+    ctx.font='9px Inter';ctx.textAlign='center';
+    if(mv.dos>0){ctx.fillStyle='#4a9eff';ctx.fillText('DOS',130,130);}
+    if(mv.ischio>0){ctx.fillStyle=getColor('ischio');ctx.fillText('ISCHIO',130,285);}
+    if(mv.fessiers>0){ctx.fillStyle=getColor('fessiers');ctx.fillText('FESS',130,200);}
+    if(mv.triceps>0){ctx.fillStyle=getColor('triceps');ctx.fillText('TRI',68,122);ctx.fillText('TRI',192,122);}
+    ctx.fillStyle='rgba(201,148,58,0.4)';ctx.font='10px Barlow Condensed';ctx.textAlign='center';
+    ctx.fillText('VUE DORSALE',130,375);
+
+  } else { // side
+    // Side view
+    ctx.fillStyle='#2e2418';ctx.strokeStyle='rgba(201,148,58,0.3)';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.ellipse(130,38,18,26,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    // torso
+    ctx.fillStyle='rgba(30,24,15,0.9)';ctx.strokeStyle='rgba(201,148,58,0.25)';
+    ctx.beginPath();ctx.moveTo(100,65);ctx.lineTo(90,200);ctx.lineTo(150,200);ctx.lineTo(145,65);ctx.closePath();ctx.fill();ctx.stroke();
+    // arm
+    ctx.fillStyle=getColor('triceps');ctx.strokeStyle='rgba(201,148,58,0.3)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.ellipse(165,130,12,40,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    // quads
+    ctx.fillStyle=getColor('quadriceps');ctx.strokeStyle='rgba(201,148,58,0.3)';
+    ctx.beginPath();ctx.ellipse(120,275,20,50,-.1,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle='rgba(201,148,58,0.4)';ctx.font='10px Barlow Condensed';ctx.textAlign='center';
+    ctx.fillText('VUE LATÉRALE',130,375);
+  }
+}
+
+function handleBodyClick(e){
+  const cv=document.getElementById('bodyCanvas');
+  const rect=cv.getBoundingClientRect();
+  const x=(e.clientX-rect.left)*(260/rect.width);
+  const y=(e.clientY-rect.top)*(380/rect.height);
+  const mv=calcMuscleVolumes();
+
+  let muscle=null;
+  if(bodyView==='front'){
+    if(y<65)muscle=null;
+    else if(y<130&&x>80&&x<82)muscle='epaules';
+    else if(y<130&&(x<90||x>170))muscle='epaules';
+    else if(y<130&&x>85&&x<175)muscle='pecs';
+    else if(y<165&&(x<75||x>185))muscle='biceps';
+    else if(y<200)muscle='triceps';
+    else if(y<230)muscle='fessiers';
+    else if(y<330)muscle='quadriceps';
+    else muscle='mollets';
+  } else if(bodyView==='back'){
+    if(y<200&&x>80&&x<180)muscle='dos';
+    else if(y<230)muscle='fessiers';
+    else if(y<330)muscle='ischio';
+    else if(y<165&&(x<75||x>185))muscle='triceps';
+    else muscle='epaules';
+  } else {
+    if(y>150&&y<240)muscle='triceps';
+    else if(y>240)muscle='quadriceps';
+    else muscle='epaules';
+  }
+  if(!muscle)return;
+  showMuscleInfo(muscle,mv);
+}
+
+function showMuscleInfo(muscle,mv){
+  const info=MUSCLE_COLORS[muscle];
+  if(!info)return;
+  const vol=mv[muscle]||0;
+  const maxV=Math.max(1,...Object.values(mv));
+  const pct=Math.round(vol/maxV*100);
+  const status=vol===0?'Au repos':vol/maxV>0.7?'Très actif':vol/maxV>0.4?'Actif':'Modéré';
+  const rec=vol===0?'—':vol/maxV>0.7?'48-72h':'24-48h';
+
+  // Find exercises for this muscle
+  const exos=[];
+  Object.values(PROGRAM).forEach(day=>{
+    day.exos.forEach(e=>{if(e.muscles&&e.muscles.includes(muscle))exos.push(`${day.icon} ${e.name}`);});
+  });
+
+  document.getElementById('muscleInfoCard').innerHTML=`
+    <div class="sec-title" style="margin-top:0;">${info.emoji} ${info.name}</div>
+    <div id="muscleInfoBody">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-size:13px;color:var(--sub)">Activité 7j</span>
+        <span style="font-size:13px;font-weight:600;color:${vol>0?'var(--amber)':'var(--muted)'};">${status}</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--sub);">
+        <span>Récupération estimée</span><span style="color:var(--gold2);">${rec}</span>
+      </div>
+      <div class="sec-title" style="font-size:10px;margin-top:12px;">Exercices ciblés</div>
+      ${exos.map(e=>`<div style="font-size:12px;color:var(--sub);padding:3px 0;border-bottom:1px dashed var(--border);">${e}</div>`).join('')}
+    </div>`;
+}
+
+function renderMuscleStatus(){
+  const mv=calcMuscleVolumes();
+  const maxV=Math.max(1,...Object.values(mv));
+  const el=document.getElementById('muscleStatus');
+  if(!el)return;
+  el.innerHTML=Object.entries(MUSCLE_COLORS).map(([k,v])=>{
+    const vol=mv[k]||0;
+    const pct=Math.round(vol/maxV*100);
+    const status=vol===0?'Au repos':pct>70?'🔥 Très actif':pct>40?'⚡ Actif':'✅ Modéré';
+    const col=vol===0?'var(--muted)':pct>70?'#ff6b00':pct>40?'var(--amber)':'var(--gold)';
+    return `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);">
+      <span style="font-size:16px;">${v.emoji}</span>
+      <div style="flex:1;">
+        <div style="font-size:12px;color:var(--text);">${v.name}</div>
+        <div class="prog-bar" style="margin-top:4px;"><div class="prog-fill" style="width:${pct}%;background:${col};"></div></div>
+      </div>
+      <span style="font-size:11px;color:${col};font-weight:600;">${status}</span>
+    </div>`;
+  }).join('');
+
+  // Muscle chart
+  drawMuscleChart(mv);
+}
+
+function drawMuscleChart(mv){
+  const cv=document.getElementById('muscleChart');
+  if(!cv)return;
+  const ctx=cv.getContext('2d');
+  const W=cv.offsetWidth||300,H=140;
+  cv.width=W;cv.height=H;
+  ctx.clearRect(0,0,W,H);
+  const keys=Object.keys(mv);
+  const vals=keys.map(k=>mv[k]);
+  const maxV=Math.max(1,...vals);
+  const bw=W/keys.length*.7,gap=W/keys.length;
+  keys.forEach((k,i)=>{
+    const h=Math.max(4,(vals[i]/maxV)*(H-30));
+    const x=i*gap+gap*.15,y=H-h-20;
+    const col=MUSCLE_COLORS[k]?.active||'#c9943a';
+    ctx.fillStyle=col;
+    ctx.globalAlpha=vals[i]>0?.9:.3;
+    ctx.beginPath();
+    ctx.roundRect?ctx.roundRect(x,y,bw,h,3):ctx.rect(x,y,bw,h);
+    ctx.fill();
+    ctx.globalAlpha=1;
+    ctx.fillStyle='rgba(201,148,58,0.6)';
+    ctx.font='8px Inter';ctx.textAlign='center';
+    ctx.fillText(k.slice(0,4).toUpperCase(),x+bw/2,H-5);
+  });
+}
+
+// ============================================================
+//  PROGRESS CHART
+// ============================================================
+function drawProgressChart(){
+  const cv=document.getElementById('progressChart');
+  if(!cv)return;
+  const ctx=cv.getContext('2d');
+  const W=cv.offsetWidth||300,H=160;
+  cv.width=W;cv.height=H;
+  ctx.clearRect(0,0,W,H);
+  if(!history.length){
+    ctx.fillStyle='rgba(201,148,58,0.3)';ctx.font='12px Inter';ctx.textAlign='center';
+    ctx.fillText('Aucune donnée encore',W/2,H/2);return;
+  }
+  const recent=[...history].slice(-12);
+  const vals=recent.map(h=>parseFloat(h.tonnage)||0);
+  const maxV=Math.max(1,...vals);
+  const step=W/Math.max(vals.length,1);
+  // Grid
+  ctx.strokeStyle='rgba(46,36,24,0.8)';ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=(H-30)/4*i+10;ctx.beginPath();ctx.moveTo(30,y);ctx.lineTo(W-10,y);ctx.stroke();}
+  // Line
+  ctx.beginPath();
+  vals.forEach((v,i)=>{
+    const x=30+i*(W-40)/(vals.length-1||1);
+    const y=H-25-(v/maxV)*(H-45);
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle='#c9943a';ctx.lineWidth=2.5;ctx.stroke();
+  // Gradient fill
+  const grad=ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,'rgba(201,148,58,.3)');grad.addColorStop(1,'rgba(201,148,58,0)');
+  ctx.beginPath();
+  vals.forEach((v,i)=>{
+    const x=30+i*(W-40)/(vals.length-1||1);
+    const y=H-25-(v/maxV)*(H-45);
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.lineTo(30+(vals.length-1)*(W-40)/(vals.length-1||1),H-25);
+  ctx.lineTo(30,H-25);ctx.closePath();
+  ctx.fillStyle=grad;ctx.fill();
+  // Dots
+  vals.forEach((v,i)=>{
+    const x=30+i*(W-40)/(vals.length-1||1);
+    const y=H-25-(v/maxV)*(H-45);
+    ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);
+    ctx.fillStyle=v===Math.max(...vals)?'#ff9500':'#c9943a';ctx.fill();
+  });
+  // Y labels
+  ctx.fillStyle='rgba(201,148,58,0.5)';ctx.font='9px Inter';ctx.textAlign='right';
+  for(let i=0;i<=4;i++){
+    const y=(H-30)/4*i+14;
+    ctx.fillText(Math.round(maxV*(1-i/4)),26,y);
+  }
+  // X labels
+  ctx.textAlign='center';
+  recent.forEach((h,i)=>{
+    const x=30+i*(W-40)/(recent.length-1||1);
+    ctx.fillText(h.date?.slice(0,5)||'',x,H-8);
+  });
+}
+
+// ============================================================
+//  STATS
+// ============================================================
+function renderStats(){
+  const tot=history.length;
+  const ton=history.reduce((s,h)=>s+parseFloat(h.tonnage||0),0);
+  const now=Date.now();
+  const s30=history.filter(h=>now-h.ts<30*86400000).length;
+  const avg=tot?Math.round(ton/tot):0;
+  document.getElementById('stTotal').textContent=tot;
+  document.getElementById('stTon').textContent=ton>1000?(ton/1000).toFixed(1)+'k':ton.toFixed(0);
+  document.getElementById('st30').textContent=s30;
+  document.getElementById('stAvg').textContent=avg;
+  const weeks=new Set(history.map(h=>h.sk?.split('_')[1]||''));
+  document.getElementById('streakNum').textContent=weeks.size;
+  // Cal
+  const cal=document.getElementById('calGrid');
+  cal.innerHTML=[...Array(30)].map((_,i)=>{
+    const d=new Date();d.setDate(d.getDate()-29+i);
+    const ds=d.toLocaleDateString('fr-FR');
+    const done=history.some(h=>h.date===ds);
+    const today=d.toDateString()===new Date().toDateString();
+    return `<div style="aspect-ratio:1;border-radius:5px;background:${done?'rgba(201,148,58,.35)':'var(--bg3)'};border:${today?'1px solid var(--gold)':'1px solid transparent'};display:flex;align-items:center;justify-content:center;font-size:9px;color:${done?'var(--gold2)':'var(--muted)'};">${d.getDate()}</div>`;
+  }).join('');
+  // PRs
+  const allExos={};
+  Object.values(PROGRAM).forEach(d=>d.exos.forEach(e=>allExos[e.id]=e.name));
+  const prEl=document.getElementById('prCard');
+  const prKeys=Object.keys(prs);
+  prEl.innerHTML=prKeys.length?'<div>'+prKeys.map(k=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--border);font-size:13px;"><span style="color:var(--sub);">${allExos[k]||k}</span><span style="color:var(--gold2);font-weight:700;">${prs[k].toFixed(1)} kg</span></div>`).join('')+'</div>':'<div class="empty">Commence à logger !</div>';
+  // Week analysis
+  renderWeekAnalysis();
+  drawProgressChart();
+}
+
+async function renderWeekAnalysis(){
+  const el=document.getElementById('weekAnalysisCard');
+  if(!el)return;
+  const wk=history.filter(h=>Date.now()-h.ts<7*86400000);
+  if(!wk.length){el.innerHTML='';return;}
+  if(weekAI){
+    el.innerHTML=`<div class="week-analysis"><h3>🤖 Analyse IA — Cette semaine</h3><div style="font-size:12px;color:var(--sub);line-height:1.7;">${weekAI}</div></div>`;
+    return;
+  }
+  el.innerHTML=`<div class="week-analysis"><h3>🤖 Analyse IA en cours...</h3></div>`;
+  const summary=wk.map(h=>`${h.dayName} (tonnage: ${h.tonnage}kg)`).join(', ');
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:400,
+        messages:[{role:'user',content:`Eddy (43 ans, 72kg, soudeur) a fait cette semaine: ${summary}. 
+        Son programme: Lun Pecs, Mar Dos, Mer Jambes, Jeu Épaules, Ven Bras.
+        Règles: Tempo 3-0-1-0, surcharge +1kg progressive.
+        Analyse en 3-4 phrases courtes: points positifs, suggestions pour la semaine prochaine, ajustement charges si RPE bas. Réponds en français direct, tutoyer.`}]})
+    });
+    const data=await resp.json();
+    weekAI=data.content?.[0]?.text||'';
+    saveS();
+    el.innerHTML=`<div class="week-analysis"><h3>🤖 Analyse IA — Cette semaine</h3><div style="font-size:12px;color:var(--sub);line-height:1.7;">${weekAI}</div></div>`;
+  }catch(e){el.innerHTML='';}
+}
+
+// ============================================================
+//  NUTRITION
+// ============================================================
+const MEALS=[
+  {id:'breakfast',label:'🌅 Petit-déjeuner',items:[
+    {name:'Flocons d\'avoine 80g',kcal:300,p:10,c:54,l:6},
+    {name:'Fromage blanc 200g',kcal:100,p:14,c:6,l:2},
+    {name:'Banane',kcal:89,p:1,c:23,l:0},
+  ]},
+  {id:'lunch',label:'🍽 Déjeuner',items:[
+    {name:'Poulet 200g',kcal:220,p:46,c:0,l:5},
+    {name:'Riz complet 100g cru',kcal:350,p:7,c:75,l:2},
+    {name:'Légumes',kcal:60,p:3,c:10,l:1},
+  ]},
+  {id:'snack',label:'⚡ Collation pré-séance',items:[
+    {name:'Pain complet 2 tranches',kcal:160,p:6,c:30,l:2},
+    {name:'Beurre de cacahuète 30g',kcal:180,p:7,c:6,l:15},
+    {name:'Shaker whey 30g',kcal:120,p:25,c:3,l:2},
+  ]},
+  {id:'dinner',label:'🌙 Dîner',items:[
+    {name:'Saumon 150g',kcal:295,p:30,c:0,l:18},
+    {name:'Patate douce 200g',kcal:170,p:3,c:40,l:0},
+    {name:'Épinards',kcal:40,p:4,c:4,l:1},
+  ]},
+];
+
+function renderNutri(){
+  // Water
+  const wg=document.getElementById('waterGrid');
+  wg.innerHTML=[...Array(8)].map((_,i)=>`<div class="water-glass${i<water?' full':''}" onclick="togW(${i})">💧</div>`).join('');
+  document.getElementById('waterLbl').textContent=`${water}/8 verres (${(water*.25).toFixed(2)}L)`;
+  // Bilan
+  let tK=0,tP=0,tC=0,tL=0;
+  MEALS.forEach(m=>{[...m.items,...(mealExtras[m.id]||[])].forEach(i=>{tK+=i.kcal;tP+=i.p;tC+=i.c;tL+=i.l;});});
+  document.getElementById('nutri-bilan').innerHTML=`
+    <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px;">
+      <span style="color:var(--sub)">Calories</span>
+      <span style="color:var(--gold2);font-weight:700;">${tK} / 2780 kcal</span>
+    </div>
+    <div class="macro-bar"><div class="fill fill-p" style="width:${Math.min(tP/144*100,100).toFixed(0)}%;height:6px;"></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px;font-size:11px;">
+      <div style="text-align:center;"><div style="color:var(--cream);font-weight:700;">${tP}g</div><div style="color:var(--sub)">Prot /144g</div></div>
+      <div style="text-align:center;"><div style="color:var(--cream);font-weight:700;">${tC}g</div><div style="color:var(--sub)">Gluc /350g</div></div>
+      <div style="text-align:center;"><div style="color:var(--cream);font-weight:700;">${tL}g</div><div style="color:var(--sub)">Lip /77g</div></div>
+    </div>`;
+  // Meals
+  let html='';
+  MEALS.forEach(m=>{
+    const items=[...m.items,...(mealExtras[m.id]||[])];
+    const mk=items.reduce((s,i)=>s+i.kcal,0);
+    const mp=items.reduce((s,i)=>s+i.p,0);
+    html+=`<div class="sec-title">${m.label}</div>
+    <div class="card">
+      ${items.map(it=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--border);font-size:12px;">
+        <span>${it.name}</span><span style="color:var(--gold2);">${it.kcal}kcal • P${it.p}g</span></div>`).join('')}
+      <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--sub);">
+        <span>Total repas</span><span style="color:var(--gold2);">${mk} kcal • P${mp}g</span>
+      </div>
+      <button class="photo-btn-sm" style="margin-top:8px;" onclick="openPh('${m.id}')">📷 Analyser photo</button>
+    </div>`;
+  });
+  document.getElementById('mealSects').innerHTML=html;
+}
+
+function togW(i){water=i<water?i:i+1;saveS();renderNutri();}
+
+function renderNutriGuide(){
+  const el=document.getElementById('nutriGuide');
+  if(!el)return;
+  el.innerHTML=`
+    <div class="guide-ch"><div class="guide-h" onclick="togG(this)"><span class="guide-h-t">BMR & TDEE — c'est quoi ?</span><span class="guide-icon">+</span></div>
+    <div class="guide-body"><p><strong>BMR 1632 kcal</strong> = calories au repos. <strong>TDEE 2530 kcal</strong> = avec ton activité de soudeur. <strong>Cible 2780 kcal</strong> = surplus +250 pour prendre de la masse propre.</p><div class="ex-box">💡 +250 kcal/jour = +1,75kg de masse sur 7 semaines (dont muscle ET un peu de gras)</div></div></div>
+    <div class="guide-ch"><div class="guide-h" onclick="togG(this)"><span class="guide-h-t">Protéines — pourquoi 144g ?</span><span class="guide-icon">+</span></div>
+    <div class="guide-body"><p>2g/kg × 72kg = <strong>144g/j</strong>. Les protéines reconstruisent les fibres musculaires après l'entraînement.</p><div class="ex-box">🍗 Exemple: 500g poulet (115g) + 3 œufs (18g) + whey 30g (24g) = <strong>157g ✅</strong></div></div></div>
+    <div class="guide-ch"><div class="guide-h" onclick="togG(this)"><span class="guide-h-t">Timing autour de la séance</span><span class="guide-icon">+</span></div>
+    <div class="guide-body"><ul><li><strong>-1h30:</strong> Repas glucides + protéines</li><li><strong>-30min:</strong> Banane ou fruits secs</li><li><strong>+30min:</strong> Whey + glucides rapides (fenêtre anabolique)</li></ul></div></div>`;
+}
+
+// ============================================================
+//  PHOTO
+// ============================================================
+function openPh(mealId){
+  photoMeal=mealId;
+  document.getElementById('photoOv').classList.add('show');
+  document.getElementById('photoImg').src='';
+  document.getElementById('photoRes').style.display='none';
+  document.getElementById('photoOkBtn').style.display='none';
+  pendingMacros=null;
+  document.getElementById('fileInp').click();
+}
+function closePhoto(){document.getElementById('photoOv').classList.remove('show');}
+
+function handlePhoto(inp){
+  const f=inp.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=async e=>{
+    const b64=e.target.result;
+    document.getElementById('photoImg').src=b64;
+    const res=document.getElementById('photoRes');
+    res.style.display='block';
+    res.innerHTML='<div style="text-align:center;color:var(--sub);padding:10px;">🔍 Analyse IA en cours...</div>';
+    try{
+      const resp=await fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:500,
+          messages:[{role:'user',content:[
+            {type:'image',source:{type:'base64',media_type:f.type,data:b64.split(',')[1]}},
+            {type:'text',text:'Analyse ce plat. Réponds UNIQUEMENT en JSON valide sans markdown: {"nom":"...","kcal":0,"proteines":0,"glucides":0,"lipides":0,"confiance":"haute|moyenne|faible","note":"..."}'}
+          ]}]})
+      });
+      const data=await resp.json();
+      const raw=data.content?.[0]?.text||'{}';
+      const r=JSON.parse(raw.replace(/```json?|```/g,'').trim());
+      pendingMacros={name:r.nom||'Repas photo',kcal:r.kcal||0,p:r.proteines||0,c:r.glucides||0,l:r.lipides||0};
+      res.innerHTML=`<h3 style="color:var(--gold2);margin-bottom:8px;">🍽 ${r.nom}</h3>
+        <div class="macro-line"><span>Calories</span><span class="macro-val">${r.kcal} kcal</span></div>
+        <div class="macro-line"><span>Protéines</span><span class="macro-val">${r.proteines}g</span></div>
+        <div class="macro-line"><span>Glucides</span><span class="macro-val">${r.glucides}g</span></div>
+        <div class="macro-line"><span>Lipides</span><span class="macro-val">${r.lipides}g</span></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px;">Confiance: ${r.confiance} · ${r.note}</div>`;
+      document.getElementById('photoOkBtn').style.display='block';
+    }catch(err){res.innerHTML='<div style="color:var(--red);font-size:12px;">Erreur — réessaie avec une photo plus nette.</div>';}
+  };
+  rd.readAsDataURL(f);inp.value='';
+}
+
+function addPhoto(){
+  if(!pendingMacros||!photoMeal)return;
+  if(!mealExtras[photoMeal])mealExtras[photoMeal]=[];
+  mealExtras[photoMeal].push(pendingMacros);
+  saveS();closePhoto();showT('✅ Ajouté au repas !');
+  if(curView==='nutri')renderNutri();
+}
+
+// ============================================================
+//  HIST
+// ============================================================
+function renderHist(){
+  const el=document.getElementById('histList');
+  if(!history.length){el.innerHTML='<div class="empty">Aucune séance</div>';return;}
+  el.innerHTML=[...history].reverse().map(h=>`
+    <div class="hist-entry">
+      <div class="hist-date">${h.date}</div>
+      <div class="hist-title">${h.dayName}</div>
+      <div class="hist-stats">
+        <span class="hist-s">Tonnage : <span>${h.tonnage} kg</span></span>
+        <span class="hist-s">Exos : <span>${h.sets}</span></span>
+      </div>
+    </div>`).join('');
+}
+
+// ============================================================
+//  MATOS
+// ============================================================
+const MATOS_LIST=[
+  {icon:'🏋️',name:'Barre olympique',qty:'6 kg'},
+  {icon:'🔵',name:'Disques',qty:'~100 kg'},
+  {icon:'🟠',name:'Kettlebell',qty:'12 kg'},
+  {icon:'💪',name:'Haltères (2)',qty:'12 kg chacun'},
+  {icon:'🛋️',name:'Banc inclinable',qty:'✓'},
+  {icon:'🚴',name:'Vélo',qty:'✓'},
+  {icon:'🔼',name:'Barre de traction',qty:'✓'},
+];
+function renderMatos(){
+  const el=document.getElementById('matosCard');
+  if(!el)return;
+  el.innerHTML='<div class="sec-title" style="margin-top:0;">Inventaire maison</div>'+MATOS_LIST.map(m=>`<div class="matos-row"><span>${m.icon} ${m.name}</span><span style="color:var(--gold2);font-weight:600;">${m.qty}</span></div>`).join('');
+}
+function calcP(v){
+  const t=parseFloat(v)||0,bar=6;
+  const plates=[20,15,10,5,2.5,1.25];
+  const el=document.getElementById('plateRes');
+  if(t<=bar){el.innerHTML=`Juste la barre (${bar} kg).`;return;}
+  let rem=(t-bar)/2;const used=[];
+  plates.forEach(p=>{const n=Math.floor(rem/p);if(n>0){used.push(`<strong>${n}×${p}kg</strong>`);rem-=n*p;}});
+  if(rem>0.01){el.innerHTML=`Impossible. Plus proche : <strong>${(t-rem*2).toFixed(2)} kg</strong>`;return;}
+  el.innerHTML=`Barre 6kg + par côté : ${used.join(' + ')} = <strong>${t} kg ✓</strong>`;
+}
+
+// ============================================================
+//  GUIDE
+// ============================================================
+const GUIDE=[
+  {t:'1. 🚀 Démarrer une séance',b:`<p>Coche chaque série → timer de repos automatique. Appuie sur "Logger" pour saisir poids/reps/RPE. La surcharge progressive est calculée automatiquement.</p><div class="ex-box">Règle Iron: Tempo 3-0-1-0 = 3s descente, 0 pause, 1s montée, 0 pause. Ça double l'intensité.</div>`},
+  {t:'2. 💬 Vocabulaire & Tempo',b:`<h4>Tempo 3-0-1-0</h4><p>Chaque chiffre = une phase du mouvement. <strong>3s</strong> phase excentrique (descente) — c'est là que le muscle se déchire le plus. <strong>1s</strong> concentrique (montée) explosive.</p><h4>PDC</h4><p>Poids de Corps</p><h4>Surcharge progressive</h4><p>+1kg dès que tu atteins toutes les reps sur toutes les séries. C'est la règle d'or Iron.</p>`},
+  {t:'3. 📏 RPE & 1RM',b:`<p><strong>RPE 6</strong> = trop facile (4 reps en réserve)<br><strong>RPE 7-8</strong> = zone cible (2-3 reps en réserve)<br><strong>RPE 9</strong> = très intense (1 rep)<br><strong>RPE 10</strong> = échec</p><div class="ex-box">e1RM Epley: Poids × (1 + reps/30). Ex: 50kg × 8 = e1RM <strong>63.3 kg</strong></div>`},
+  {t:'4. ⚡ HIIT Vélo',b:`<p>Mercredi et Vendredi : <strong>15 min / 30s Sprint / 30s Récup</strong>. Le vélo est parfait : zéro impact articulaire, idéal avec lombaires sensibles.</p><div class="ex-box">Sprint = résistance max, jambes brûlent. Récup = pédale léger. 15 tours complets.</div>`},
+  {t:'5. 🎯 Spécial 43 ans',b:`<h4>Règles d'or</h4><ul><li>Échauffement 10 min obligatoire</li><li>Lombaires : gainage avant soulevés lourds</li><li>Deload toutes les 4-6 semaines</li><li>Sommeil 7-8h (testostérone nocturne)</li><li>Créatine 5g/j — encore plus efficace après 40 ans</li></ul>`},
+  {t:'6. 📦 Comprendre ton programme Iron',b:`<p>5 jours, chaque groupe musculaire une fois par semaine. Structure :</p><ul><li><strong>Lun</strong> : Pecs + rappel triceps</li><li><strong>Mar</strong> : Dos + rappel biceps</li><li><strong>Mer</strong> : Jambes + HIIT vélo</li><li><strong>Jeu</strong> : Épaules + rappel pecs</li><li><strong>Ven</strong> : Bras complets + HIIT vélo</li></ul><div class="ex-box">Chaque exercice a une charge précise issue de ton inventaire matos. Respecte les charges indiquées.</div>`},
+];
+function renderGuide(){
+  document.getElementById('guideContent').innerHTML=GUIDE.map(g=>`<div class="guide-ch"><div class="guide-h" onclick="togG(this)"><span class="guide-h-t">${g.t}</span><span class="guide-icon">+</span></div><div class="guide-body">${g.b}</div></div>`).join('');
+}
+function togG(el){el.closest('.guide-ch').classList.toggle('open');}
+
+// ============================================================
+//  COACH IA
+// ============================================================
+const IRON_SYS=`Tu es Iron, coach personnel d'Eddy. Profil : 43 ans, 72kg, 1m73, soudeur, lombaires sensibles.
+Programme Iron 5 jours :
+- LUNDI: Pecs + Triceps (DC Barre 56kg 4×10, DI Haltère 17kg/main 3×12, Écartés 9kg/main 3×15, Dips PDC 3×Max)
+- MARDI: Dos + Biceps (Tractions PDC 4×Max, Rowing Barre 46kg 4×10, Pull-over 12kg 3×15, Curl Marteau 12kg 3×12)
+- MERCREDI: Jambes + HIIT (Gobelet Squat KB12 4×20, Fentes Bulgares 12kg/main 3×12, Soulevé JT 56kg 4×12, HIIT Vélo 15min 30s/30s)
+- JEUDI: Épaules + Pecs (DM Assis 14kg/main 4×10, Élat 7kg/main 4×15, Oiseau 4kg/main 3×15, Pompes PDC 3×Max)
+- VENDREDI: Bras + HIIT (Barre front 26kg 3×12, Curl barre 30kg 3×10, Ext triceps 12kg 3×12, Curl concentré 10kg/main 3×12, HIIT Vélo)
+Règles : Tempo 3-0-1-0, repos 90s petits muscles / 120s gros, surcharge +1kg progressive.
+Matos : barre 6kg, disques ~100kg, KB 12kg, haltères 12kg×2, banc inclinable, vélo, barre de traction.
+Tu réponds en français, tutoies Eddy, es direct et expert. Ne propose JAMAIS un exercice sans le matos adéquat.`;
+
+async function sendCoach(){
+  const ta=document.getElementById('coachTa');
+  const msg=ta.value.trim();if(!msg)return;
+  ta.value='';autoRes(ta);
+  appendMsg(msg,'user');
+  coachHistory.push({role:'user',content:msg});
+  const typing=appendTyping();
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:800,system:IRON_SYS,messages:coachHistory})
+    });
+    const data=await resp.json();
+    const reply=data.content?.[0]?.text||'Désolé, erreur de connexion.';
+    coachHistory.push({role:'assistant',content:reply});
+    removeTyping(typing);appendMsg(reply,'ai');
+  }catch(e){removeTyping(typing);appendMsg('Erreur connexion. Réessaie.','ai');}
+}
+function appendMsg(t,r){
+  const d=document.createElement('div');
+  d.className='msg '+r;
+  if(r==='ai')d.innerHTML=`<div class="ai-lbl">Iron Coach</div>${t.replace(/\n/g,'<br>')}`;
+  else d.textContent=t;
+  document.getElementById('coachChat').appendChild(d);
+  d.scrollIntoView({behavior:'smooth',block:'end'});
+}
+function appendTyping(){
+  const d=document.createElement('div');
+  d.className='msg ai';
+  d.innerHTML='<div class="ai-lbl">Iron Coach</div><em style="color:var(--sub);">Analyse...</em>';
+  document.getElementById('coachChat').appendChild(d);
+  d.scrollIntoView({behavior:'smooth',block:'end'});
+  return d;
+}
+function removeTyping(el){if(el?.parentNode)el.parentNode.removeChild(el);}
+function autoRes(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,100)+'px';}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&curView==='coach'){e.preventDefault();sendCoach();}});
+
+// ============================================================
+//  TOAST
+// ============================================================
+function showT(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+</script>
+</body>
+</html>
